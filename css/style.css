@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@500;700;800&display=swap');
+:root{--black:#090909;--gold:#d5ad59;--white:#f8f6f1;--muted:#aaa49a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+header{height:76px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#090909;border-bottom:1px solid #44371f;position:sticky;top:0;z-index:10}
+.logo{font:800 38px Montserrat;letter-spacing:-4px}.logo span,h1 span,h2 span{color:var(--gold)}
+nav{display:flex;gap:28px}nav a{font-size:13px;color:#ddd}nav a:hover{color:var(--gold)}
+#menu-toggle{display:none;background:none;color:var(--gold);border:0;font-size:28px}
+.hero{min-height:620px;padding:100px 10%;display:flex;align-items:center;justify-content:space-between;gap:30px;background:radial-gradient(ellipse at 80% 45%,#302516,#090909 65%)}
+.hero-content{max-width:600px}.hero small,.section>small,.contact>small{color:var(--gold);letter-spacing:3px;font-weight:bold;font-size:11px}
+h1,h2{font-family:Montserrat;line-height:1.2}
+h1{font-size:clamp(48px,7vw,78px);margin:25px 0}
+.hero p,.section>p,.contact p{color:var(--muted);margin:20px 0}
+.btn{display:inline-block;margin-top:20px;background:var(--gold);color:#17120a;padding:14px 22px;border-radius:4px;font-weight:bold;font-size:12px}
+.selo{width:260px;height:260px;border:1px solid var(--gold);outline:1px solid #6b542d;outline-offset:12px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#292116,#090909);flex-shrink:0}
+.selo strong{font:800 105px Montserrat;color:var(--gold);letter-spacing:-10px}.selo span{font-size:10px;letter-spacing:3px}
+.section{padding:95px 10%;max-width:1200px;margin:auto}
+h2{font-size:clamp(30px,4vw,46px);margin:18px 0}
+.section>p{max-width:750px}
+.services{max-width:none;background:#101010}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.grid article{padding:28px;background:#181818;border:1px solid #393022;border-radius:7px;min-height:180px}
+.grid article b{color:var(--gold);font-size:30px}
+.grid h3{font:700 17px Montserrat;margin:12px 0}
+.grid article p{color:var(--muted);font-size:13px}
+.portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.portfolio div{min-height:170px;background:linear-gradient(145deg,#292116,#111);border:1px solid #544326;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 32px Montserrat;color:var(--gold);text-align:center}
+.portfolio small{font:10px 'DM Sans';letter-spacing:2px;color:#ddd}
+.contact{text-align:center;padding:90px 8%;background:radial-gradient(ellipse at center,#302516,#090909 70%)}
+.contact h2{max-width:700px;margin:20px auto}
+footer{padding:45px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;border-top:1px solid #44371f;text-align:center}
+footer p{color:var(--gold);letter-spacing:3px;font-size:12px}
+footer small{color:var(--muted);font-size:11px}
+@media(max-width:800px){
+header{padding:0 6%}#menu-toggle{display:block}
+nav{display:none;position:absolute;top:76px;left:0;width:100%;padding:25px;background:#111;flex-direction:column;gap:18px}
+nav.open{display:flex}
+.hero{padding:85px 7%;text-align:center;justify-content:center;min-height:560px}
+.selo{display:none}.section{padding:75px 7%}
+.grid{grid-template-columns:repeat(2,1fr)}
+.portfolio{grid-template-columns:1fr}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}h1{font-size:49px}.hero p{font-size:14px}}
+
+
+
+/* LOGO LF - METALICA ELEGANTE */
+header .logo {
+  display: inline-block;
+  font-size: 43px;
+  font-weight: 800;
+  letter-spacing: -5px;
+  color: #e8e8e8;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 2px 0 #aaa,
+    0 3px 0 #666,
+    0 5px 5px #000;
+}
+
+header .logo span {
+  color: #e5bd65;
+  text-shadow:
+    0 1px 0 #fff0b0,
+    0 2px 0 #a77b2c,
+    0 4px 5px #000;
+}
+
+/* WHATSAPP FLUTUANTE */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366;
+  color: #fff;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 5px 20px rgba(0,0,0,.4);
+  transition: .3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* PORTFOLIO PREMIUM */
+.portfolio {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.portfolio div {
+  min-height: 190px;
+  padding: 25px 15px;
+  gap: 13px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #211b12, #101010);
+  border: 1px solid #5a4728;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.portfolio div:hover {
+  transform: translateY(-5px);
+  border-color: #d5ad59;
+}
+
+.portfolio div b {
+  font-size: 34px;
+  color: #d5ad59;
+}
+
+.portfolio div strong {
+  font: 700 14px Montserrat, sans-serif;
+  color: #f8f6f1;
+  letter-spacing: 1px;
+}
+
+.portfolio div small {
+  font-size: 11px;
+  color: #aaa49a;
+  letter-spacing: .3px;
+}
+
+@media(max-width:800px) {
+  .portfolio {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:480px) {
+  .portfolio {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PORTFOLIO PREMIUM */
+.portfolio {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.portfolio div {
+  min-height: 190px;
+  padding: 25px 15px;
+  gap: 13px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #211b12, #101010);
+  border: 1px solid #5a4728;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.portfolio div:hover {
+  transform: translateY(-5px);
+  border-color: #d5ad59;
+}
+
+.portfolio div b {
+  font-size: 34px;
+  color: #d5ad59;
+}
+
+.portfolio div strong {
+  font: 700 14px Montserrat, sans-serif;
+  color: #f8f6f1;
+  letter-spacing: 1px;
+}
+
+.portfolio div small {
+  font-size: 11px;
+  color: #aaa49a;
+  letter-spacing: .3px;
+}
+
+@media(max-width:800px) {
+  .portfolio {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:480px) {
+  .portfolio {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PORTFOLIO COM QUATRO SERVICOS */
+.portfolio {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media(max-width:480px) {
+  .portfolio {
+    grid-template-columns: 1fr;
+  }
+}
