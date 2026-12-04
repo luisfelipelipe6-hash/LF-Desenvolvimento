@@ -281,3 +281,20 @@ header .logo span {
     font-size: 11px;
   }
 }
+
+
+/* FORMULARIOS DOS SERVICOS */
+.portfolio-card { cursor:pointer; transition:transform .2s,border-color .2s; }
+.portfolio-card:hover { transform:translateY(-4px); border-color:var(--gold); }
+.formulario-modal { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.88); padding:20px; overflow-y:auto; }
+.formulario-modal.aberto { display:flex; align-items:center; justify-content:center; }
+.formulario-conteudo { position:relative; width:100%; max-width:560px; max-height:92vh; overflow-y:auto; background:#111; border:1px solid var(--gold); border-radius:10px; padding:30px; }
+.formulario-conteudo h2 { color:var(--white); font-size:26px; margin:12px 0; }
+.formulario-conteudo p,.aviso-arquivos { color:var(--muted); font-size:13px; }
+.formulario-conteudo label { display:block; color:var(--gold); font-size:12px; margin:13px 0 5px; }
+.formulario-conteudo input,.formulario-conteudo textarea,.formulario-conteudo select { width:100%; padding:12px; background:#090909; color:white; border:1px solid #544326; border-radius:5px; font:14px 'DM Sans',sans-serif; }
+.formulario-conteudo textarea { min-height:90px; resize:vertical; }
+.formulario-conteudo .btn { width:100%; border:0; cursor:pointer; }
+.fechar-formulario { position:absolute; right:16px; top:10px; background:none; color:var(--gold); border:0; font-size:30px; cursor:pointer; }
+.aviso-arquivos { display:block; margin-top:15px; }
+@media(max-width:480px) { .formulario-conteudo { padding:24px 18px; } }

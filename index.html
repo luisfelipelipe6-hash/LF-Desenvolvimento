@@ -58,25 +58,25 @@
 <p>Ideias transformadas em soluções visuais e digitais para destacar sua marca.</p>
 
 <div class="portfolio">
-  <div class="portfolio-card">
+  <div class="portfolio-card" data-servico="Currículos e PDF" role="button" tabindex="0">
     <img src="imagens/portfolio/01-curriculo.jpg" alt="Currículo profissional">
     <strong>CURRÍCULOS E PDF</strong>
     <small>Currículos profissionais e documentos personalizados</small>
   </div>
 
-  <div class="portfolio-card">
+  <div class="portfolio-card" data-servico="Cartões de visita" role="button" tabindex="0">
     <img src="imagens/portfolio/02-cartao-de-visita.jpg" alt="Cartões de visita">
     <strong>CARTÕES DE VISITA</strong>
     <small>Cartões modernos para destacar sua marca</small>
   </div>
 
-  <div class="portfolio-card">
+  <div class="portfolio-card" data-servico="Criação de sites" role="button" tabindex="0">
     <img src="imagens/portfolio/03-criacao-de-site.jpg" alt="Criação de sites">
     <strong>CRIAÇÃO DE SITES</strong>
     <small>Sites modernos e profissionais</small>
   </div>
 
-  <div class="portfolio-card">
+  <div class="portfolio-card" data-servico="Criação de aplicativos" role="button" tabindex="0">
     <img src="imagens/portfolio/04-criacao-de-aplicativo.jpg" alt="Criação de aplicativos">
     <strong>CRIAÇÃO DE APLICATIVOS</strong>
     <small>Aplicativos personalizados para seus projetos</small>
@@ -84,7 +84,21 @@
 </div>
 </section>
 
-<section class="contact" id="contato">
+
+<div class="formulario-modal" id="formulario-modal" aria-hidden="true">
+  <div class="formulario-conteudo">
+    <button type="button" class="fechar-formulario" id="fechar-formulario">×</button>
+    <small>LF DESENVOLVIMENTO</small>
+    <h2 id="titulo-formulario">Solicitar orçamento</h2>
+    <p>Preencha os dados abaixo para enviar sua solicitação.</p>
+    <form id="formulario-servico">
+      <div id="campos-servico"></div>
+      <button class="btn" type="submit">ENVIAR PELO WHATSAPP</button>
+    </form>
+    <small class="aviso-arquivos">Se precisar enviar fotos, logotipo ou documentos, você poderá anexá-los diretamente na conversa do WhatsApp.</small>
+  </div>
+</div>
+\n<section class="contact" id="contato">
 <small>VAMOS CRIAR JUNTOS?</small>
 <h2>Seu próximo projeto começa <span>aqui.</span></h2>
 <p>Conte sua ideia. Vamos encontrar a solução ideal para você.</p>
@@ -101,7 +115,7 @@
 <script src="js/script.js"></script>
 
 <a class="whatsapp-float"
-   href="https://wa.me/5517991828320?text=Ol%C3%A1%21%20Tudo%20bem%3F%0A%0AConheci%20a%20LF%20Gr%C3%A1fica%20%26%20Est%C3%BAdio%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.%0A%0ATenho%20interesse%20em%20conhecer%20melhor%20os%20servi%C3%A7os%20dispon%C3%ADveis%20e%20encontrar%20a%20melhor%20solu%C3%A7%C3%A3o%20para%20o%20meu%20projeto.%0A%0AAguardo%20o%20retorno.%20Desde%20j%C3%A1%2C%20agrade%C3%A7o%20pela%20aten%C3%A7%C3%A3o%21%0A%0ALF%20Gr%C3%A1fica%20%26%20Est%C3%BAdio%0ASua%20ideia%2C%20nossa%20cria%C3%A7%C3%A3o%21"
+   href="#"text=Ol%C3%A1%21%20Tudo%20bem%3F%0A%0AConheci%20a%20LF%20Gr%C3%A1fica%20%26%20Est%C3%BAdio%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.%0A%0ATenho%20interesse%20em%20conhecer%20melhor%20os%20servi%C3%A7os%20dispon%C3%ADveis%20e%20encontrar%20a%20melhor%20solu%C3%A7%C3%A3o%20para%20o%20meu%20projeto.%0A%0AAguardo%20o%20retorno.%20Desde%20j%C3%A1%2C%20agrade%C3%A7o%20pela%20aten%C3%A7%C3%A3o%21%0A%0ALF%20Gr%C3%A1fica%20%26%20Est%C3%BAdio%0ASua%20ideia%2C%20nossa%20cria%C3%A7%C3%A3o%21"
    target="_blank"
    rel="noopener noreferrer"
    aria-label="Solicitar orçamento pelo WhatsApp">
