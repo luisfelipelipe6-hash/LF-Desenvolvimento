@@ -94,13 +94,94 @@ document.addEventListener("keydown", e => {
 
 document.getElementById("formulario-servico").addEventListener("submit", e => {
   e.preventDefault();
-  const dados = new FormData(e.target);
-  const linhas = [`Olá! Quero solicitar um orçamento para: ${titulo.textContent}`, ""];
-  for (const [chave, valor] of dados.entries()) {
-    if (String(valor).trim()) linhas.push(`${chave}: ${valor}`);
-  }
-  linhas.push("", "Enviado pelo site LF Desenvolvimento.");
-  window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank");
+
+  const dados = Object.fromEntries(new FormData(e.target).entries());
+  const servico = titulo.textContent;
+
+  const nomes = {
+    nome: "Nome",
+    telefone: "WhatsApp",
+    email: "E-mail",
+    idade: "Idade",
+    endereco: "Endereço",
+    escolaridade: "Escolaridade",
+    experiencia: "Experiência profissional",
+    cursos: "Cursos e qualificações",
+    cnh: "CNH",
+    empresa: "Empresa ou projeto",
+    profissao: "Profissão ou atividade",
+    redes: "Redes sociais",
+    cores: "Cores desejadas",
+    detalhes: "Detalhes do cartão",
+    tipo_site: "Tipo de site",
+    funcoes: "Funcionalidades desejadas",
+    prazo: "Prazo desejado",
+    projeto: "Nome do projeto",
+    finalidade: "Objetivo do projeto",
+    plataforma: "Plataforma",
+    referencia: "Referência",
+    adicionais: "Informações adicionais"
+  };
+
+  const valor = (chave) => String(dados[chave] || "").trim();
+
+  const secao = (tituloSecao, campos) => {
+    const itens = campos
+      .filter(chave => valor(chave))
+      .map(chave => `• ${nomes[chave] || chave}: ${valor(chave)}`);
+
+    return itens.length
+      ? `━━━━━━━━━━━━━━━━━━\n${tituloSecao}\n\n${itens.join("\n")}\n`
+      : "";
+  };
+
+  let mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
+
+━━━━━━━━━━━━━━━━━━
+💻 *LF DESENVOLVIMENTO*
+Sua ideia, nossa criação!
+━━━━━━━━━━━━━━━━━━
+
+👤 *1. DADOS DO CLIENTE*
+
+${secao("", ["nome", "telefone", "email"]).replace("\n\n", "")}
+`;
+
+  mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
+
+━━━━━━━━━━━━━━━━━━
+💻 *LF DESENVOLVIMENTO*
+Sua ideia, nossa criação!
+━━━━━━━━━━━━━━━━━━
+
+${secao("👤 *1. DADOS DO CLIENTE*", ["nome", "telefone", "email"])}
+${secao("📱 *2. SERVIÇO SOLICITADO*", [])}
+• Serviço: ${servico}
+
+${secao("🎯 *3. OBJETIVO E DETALHES DO PROJETO*", [
+    "projeto", "empresa", "finalidade", "tipo_site", "profissao",
+    "escolaridade", "idade", "endereco"
+  ])}
+${secao("⚙️ *4. FUNCIONALIDADES E INFORMAÇÕES*", [
+    "funcoes", "detalhes", "experiencia", "cursos", "cnh",
+    "redes", "cores"
+  ])}
+${secao("🌐 *5. PLATAFORMA E PRAZO*", ["plataforma", "prazo"])}
+${secao("💡 *6. REFERÊNCIA*", ["referencia"])}
+${secao("📝 *7. INFORMAÇÕES ADICIONAIS*", ["adicionais"])}
+━━━━━━━━━━━━━━━━━━
+
+📩 Solicitação recebida pelo site LF Desenvolvimento.
+
+LF Desenvolvimento
+Sua ideia, nossa criação! ✨`;
+
+  mensagem = mensagem.replace(/\n{3,}/g, "\n\n");
+
+  window.open(
+    `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`,
+    "_blank"
+  );
 });
 
 const botaoOrcamento = document.getElementById("whatsapp-button");
