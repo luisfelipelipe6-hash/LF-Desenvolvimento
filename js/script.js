@@ -42,26 +42,35 @@ const camposPorServico = {
     ["Nome do aplicativo ou projeto", "projeto"],
     ["Qual será a finalidade do aplicativo?", "finalidade", "textarea"],
     ["Quais funções deseja incluir?", "funcoes", "textarea"],
-    ["Será Android, iPhone ou ambos?", "plataforma"],
+    ["Qual plataforma deseja?", "plataforma", "select", ["Android", "iOS", "Android e iOS"]],
     ["Tem algum aplicativo como referência?", "referencia"]
   ]
 };
 
-function criarCampo(label, nome, tipo = "text") {
+function criarCampo(label, nome, tipo = "text", opcoes = []) {
   const id = "campo-" + nome;
-  const campo = tipo === "textarea"
-    ? `<textarea id="${id}" name="${nome}"></textarea>`
-    : `<input id="${id}" name="${nome}" type="${tipo}">`;
+  let campo;
+
+  if (tipo === "textarea") {
+    campo = `<textarea id="${id}" name="${nome}"></textarea>`;
+  } else if (tipo === "select") {
+    campo = `<select id="${id}" name="${nome}">
+      <option value="">Selecione uma opção</option>
+      ${opcoes.map(opcao => `<option value="${opcao}">${opcao}</option>`).join("")}
+    </select>`;
+  } else {
+    campo = `<input id="${id}" name="${nome}" type="${tipo}">`;
+  }
+
   return `<label for="${id}">${label}</label>${campo}`;
 }
-
 function abrirFormulario(servico) {
   titulo.textContent = servico;
   campos.innerHTML =
     criarCampo("Seu nome completo", "nome") +
     criarCampo("Seu WhatsApp", "telefone", "tel") +
     criarCampo("Seu e-mail (opcional)", "email", "email") +
-    camposPorServico[servico].map(c => criarCampo(c[0], c[1], c[2])).join("") +
+    camposPorServico[servico].map(c => criarCampo(c[0], c[1], c[2], c[3])).join("") +
     criarCampo("Informações adicionais", "adicionais", "textarea");
   modal.classList.add("aberto");
   modal.setAttribute("aria-hidden", "false");
