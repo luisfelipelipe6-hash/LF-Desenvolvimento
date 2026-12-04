@@ -252,3 +252,32 @@ header .logo span {
     height: 180px;
   }
 }
+
+/* PORTFOLIO COMPACTO PARA CELULAR */
+@media (max-width: 767px) {
+  .portfolio {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .portfolio-card img {
+    width: 100% !important;
+    height: 95px !important;
+    object-fit: cover;
+  }
+
+  .portfolio-card {
+    padding-bottom: 12px;
+  }
+
+  .portfolio-card strong {
+    padding: 10px 8px 5px;
+    font-size: 12px;
+  }
+
+  .portfolio-card small {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
