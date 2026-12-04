@@ -211,3 +211,31 @@ header .logo span {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* PORTFOLIO COM FOTOGRAFIAS */
+.portfolio-card {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #101010;
+  border: 1px solid #c6a15b;
+  text-align: left;
+  padding-bottom: 20px;
+}
+.portfolio-card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+.portfolio-card strong {
+  display: block;
+  color: #c6a15b;
+  padding: 16px 15px 8px;
+}
+.portfolio-card small {
+  display: block;
+  padding: 0 15px;
+  color: #ddd;
+  line-height: 1.5;
+}
