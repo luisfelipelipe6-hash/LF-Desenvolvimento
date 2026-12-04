@@ -95,45 +95,72 @@ document.addEventListener("keydown", e => {
 document.getElementById("formulario-servico").addEventListener("submit", e => {
   e.preventDefault();
 
-  const dados = Object.fromEntries(new FormData(e.target).entries());
-  const servico = titulo.textContent;
+  const dados = [...new FormData(e.target).entries()]
+    .filter(([chave, valor]) => String(valor).trim());
 
-  const nomes = {
+  const secoes = {
+    nome: "👤 *1. DADOS DO CLIENTE*",
+    telefone: "👤 *1. DADOS DO CLIENTE*",
+    email: "👤 *1. DADOS DO CLIENTE*",
+    projeto: "📱 *2. SERVIÇO SOLICITADO*",
+    empresa: "📱 *2. SERVIÇO SOLICITADO*",
+    finalidade: "🎯 *3. OBJETIVO DO PROJETO*",
+    tipo_site: "🎯 *3. OBJETIVO DO PROJETO*",
+    funcoes: "⚙️ *4. FUNCIONALIDADES DESEJADAS*",
+    plataforma: "🌐 *5. PLATAFORMA*",
+    referencia: "💡 *6. REFERÊNCIA*",
+    adicionais: "📝 *7. INFORMAÇÕES ADICIONAIS*"
+  };
+
+  const rotulos = {
     nome: "Nome",
     telefone: "WhatsApp",
     email: "E-mail",
+    projeto: "Nome do projeto",
+    empresa: "Nome da empresa",
+    finalidade: "Objetivo",
+    tipo_site: "Tipo de site",
+    funcoes: "Funcionalidades",
+    plataforma: "Plataforma",
+    referencia: "Referência",
+    adicionais: "Informações adicionais",
     idade: "Idade",
     endereco: "Endereço",
     escolaridade: "Escolaridade",
     experiencia: "Experiência profissional",
     cursos: "Cursos e qualificações",
     cnh: "CNH",
-    empresa: "Empresa ou projeto",
     profissao: "Profissão ou atividade",
     redes: "Redes sociais",
     cores: "Cores desejadas",
     detalhes: "Detalhes do cartão",
-    tipo_site: "Tipo de site",
-    funcoes: "Funcionalidades desejadas",
-    prazo: "Prazo desejado",
-    projeto: "Nome do projeto",
-    finalidade: "Objetivo do projeto",
-    plataforma: "Plataforma",
-    referencia: "Referência",
-    adicionais: "Informações adicionais"
+    prazo: "Prazo desejado"
   };
 
-  const valor = (chave) => String(dados[chave] || "").trim();
+  const grupos = {};
+  for (const [chave, valor] of dados) {
+    const secao = secoes[chave] ||
+      (["idade", "endereco", "escolaridade", "experiencia",
+        "cursos", "cnh", "profissao", "redes", "cores", "detalhes"]
+        .includes(chave)
+        ? "⚙️ *4. DETALHES DO SERVIÇO*"
+        : "📝 *7. OUTRAS INFORMAÇÕES*");
 
-  const secao = (tituloSecao, campos) => {
-    const itens = campos
-      .filter(chave => valor(chave))
-      .map(chave => `• ${nomes[chave] || chave}: ${valor(chave)}`);
+    if (!grupos[secao]) grupos[secao] = [];
+    grupos[secao].push(`• ${rotulos[chave] || chave}: ${String(valor).trim()}`);
+  }
 
-    return itens.length
-      ? `━━━━━━━━━━━━━━━━━━\n${tituloSecao}\n\n${itens.join("\n")}\n`
-      : "";
-  };
+  const ordem = [
+    "👤 *1. DADOS DO CLIENTE*",
+    "📱 *2. SERVIÇO SOLICITADO*",
+    "🎯 *3. OBJETIVO DO PROJETO*",
+    "⚙️ *4. FUNCIONALIDADES DESEJADAS*",
+    "⚙️ *4. DETALHES DO SERVIÇO*",
+    "🌐 *5. PLATAFORMA*",
+    "💡 *6. REFERÊNCIA*",
+    "📝 *7. INFORMAÇÕES ADICIONAIS*",
+    "📝 *7. OUTRAS INFORMAÇÕES*"
+  ];
 
   let mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
 
@@ -142,41 +169,22 @@ document.getElementById("formulario-servico").addEventListener("submit", e => {
 Sua ideia, nossa criação!
 ━━━━━━━━━━━━━━━━━━
 
-👤 *1. DADOS DO CLIENTE*
+📌 *SERVIÇO: ${titulo.textContent}*
 
-${secao("", ["nome", "telefone", "email"]).replace("\n\n", "")}
 `;
 
-  mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
+  for (const secao of ordem) {
+    if (grupos[secao]) {
+      mensagem += `━━━━━━━━━━━━━━━━━━\n${secao}\n\n${grupos[secao].join("\n")}\n\n`;
+    }
+  }
 
-━━━━━━━━━━━━━━━━━━
-💻 *LF DESENVOLVIMENTO*
-Sua ideia, nossa criação!
-━━━━━━━━━━━━━━━━━━
+  mensagem += `━━━━━━━━━━━━━━━━━━
 
-${secao("👤 *1. DADOS DO CLIENTE*", ["nome", "telefone", "email"])}
-${secao("📱 *2. SERVIÇO SOLICITADO*", [])}
-• Serviço: ${servico}
-
-${secao("🎯 *3. OBJETIVO E DETALHES DO PROJETO*", [
-    "projeto", "empresa", "finalidade", "tipo_site", "profissao",
-    "escolaridade", "idade", "endereco"
-  ])}
-${secao("⚙️ *4. FUNCIONALIDADES E INFORMAÇÕES*", [
-    "funcoes", "detalhes", "experiencia", "cursos", "cnh",
-    "redes", "cores"
-  ])}
-${secao("🌐 *5. PLATAFORMA E PRAZO*", ["plataforma", "prazo"])}
-${secao("💡 *6. REFERÊNCIA*", ["referencia"])}
-${secao("📝 *7. INFORMAÇÕES ADICIONAIS*", ["adicionais"])}
-━━━━━━━━━━━━━━━━━━
-
-📩 Solicitação recebida pelo site LF Desenvolvimento.
+📩 Solicitação enviada pelo site LF Desenvolvimento.
 
 LF Desenvolvimento
 Sua ideia, nossa criação! ✨`;
-
-  mensagem = mensagem.replace(/\n{3,}/g, "\n\n");
 
   window.open(
     `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`,
