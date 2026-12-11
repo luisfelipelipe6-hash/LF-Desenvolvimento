@@ -443,3 +443,21 @@ header .logo span {
     display: inline;
   }
 }
+
+/* CORRECAO DEFINITIVA DO TITULO MOBILE */
+@media screen and (max-width: 800px) {
+  .hero h1 {
+    font-size: 34px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    overflow-wrap: normal !important;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+}
