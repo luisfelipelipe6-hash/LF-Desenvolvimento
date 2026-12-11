@@ -179,33 +179,46 @@ document.getElementById("formulario-servico").addEventListener("submit", e => {
 
   const data = new Date().toLocaleString("pt-BR");
 
-  const mensagem = `*NOVA SOLICITAÇÃO DE ORÇAMENTO*
+  const apresentacoes = {
+    "Currículos e PDF": "📄 Quero criar ou atualizar meu currículo profissional, apresentando minhas experiências e qualificações de forma organizada e valorizando meu perfil profissional.",
+    "Cartões de visita": "💳 Quero desenvolver um cartão de visita profissional para apresentar minha marca, divulgar meus contatos e transmitir uma imagem de credibilidade.",
+    "Criação de sites": "🌐 Quero desenvolver um site moderno e profissional para apresentar minha empresa, fortalecer minha presença na internet e conquistar novos clientes.",
+    "Criação de aplicativos": "📱 Quero transformar minha ideia em um aplicativo personalizado, com recursos que atendam às necessidades do meu projeto."
+  };
+
+  const servico = titulo.textContent.trim();
+  const apresentacao = apresentacoes[servico] || "Tenho interesse em conhecer melhor esse serviço.";
+
+  const mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
 
 ━━━━━━━━━━━━━━━━━━━━
-*LF DESENVOLVIMENTO*
+💻 *LF DESENVOLVIMENTO*
 _Sua ideia, nossa criação!_
 ━━━━━━━━━━━━━━━━━━━━
 
-*FICHA DE ATENDIMENTO*
+📌 *SERVIÇO SOLICITADO*
+${servico}
 
-*SERVIÇO SOLICITADO*
-${titulo.textContent.trim()}
+💡 *SOBRE MINHA SOLICITAÇÃO*
+${apresentacao}
 
 ━━━━━━━━━━━━━━━━━━━━
+
+📋 *DETALHES DO ATENDIMENTO*
 
 ${secoesPresentes.join("\n\n━━━━━━━━━━━━━━━━━━━━\n\n")}
 
 ━━━━━━━━━━━━━━━━━━━━
-*DATA DA SOLICITAÇÃO*
+📅 *DATA DA SOLICITAÇÃO*
 ${data}
 
-*ORIGEM:* Site oficial LF Desenvolvimento
+🌐 *ORIGEM:* Site oficial LF Desenvolvimento
 
 ━━━━━━━━━━━━━━━━━━━━
-*PRÓXIMA ETAPA*
-Entrar em contato com o cliente para analisar os detalhes e preparar o orçamento.
+🤝 *PRÓXIMA ETAPA*
+Aguardo o contato para analisar minha solicitação, esclarecer dúvidas e receber informações sobre valores e prazo de entrega.
 
-*LF DESENVOLVIMENTO*
+✨ *LF DESENVOLVIMENTO*
 _Sua ideia, nossa criação!_`;
 
   window.open(
