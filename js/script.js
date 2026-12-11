@@ -193,7 +193,7 @@ ${titulo.textContent.trim()}
 
 ━━━━━━━━━━━━━━━━━━━━
 
-${secoesPresentes.join("\n\n━━━━━━━━━━━━━━━━━━━━\n\n").replace(/\p{Extended_Pictographic}/gu, "").replace(/[\uFE0F\u200D]/g, "")}
+${secoesPresentes.join("\n\n━━━━━━━━━━━━━━━━━━━━\n\n")}
 
 ━━━━━━━━━━━━━━━━━━━━
 *DATA DA SOLICITAÇÃO*
@@ -216,7 +216,7 @@ _Sua ideia, nossa criação!_`;
 
 const botaoOrcamento = document.getElementById("whatsapp-button");
 if (botaoOrcamento) {
-  botaoOrcamento.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá, equipe LF Desenvolvimento. Acessei o site oficial e gostaria de solicitar um orçamento. Tenho interesse em conhecer os serviços, entender as possibilidades para meu projeto e receber informações sobre prazo e investimento. Poderiam me orientar sobre os próximos passos?")}`;
+  botaoOrcamento.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("🚀 *OLÁ! QUERO INICIAR UM PROJETO COM A LF DESENVOLVIMENTO*\n\nConheci o trabalho de vocês pelo site oficial e gostaria de receber atendimento para desenvolver uma solução digital.\n\n💡 *MINHA IDEIA*\nGostaria de conhecer os serviços disponíveis e entender qual solução melhor atende à minha necessidade.\n\n📋 Gostaria de receber informações sobre etapas, prazo de desenvolvimento e investimento.\n\n🤝 Podemos conversar sobre meu projeto?\n\n*LF DESENVOLVIMENTO*\n_Sua ideia, nossa criação!_")}`;
   botaoOrcamento.target = "_blank";
   botaoOrcamento.rel = "noopener noreferrer";
 }
@@ -224,7 +224,7 @@ if (botaoOrcamento) {
 const botaoFlutuante = document.querySelector(".whatsapp-float");
 
 if (botaoFlutuante) {
-  botaoFlutuante.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá, equipe LF Desenvolvimento. Estou entrando em contato pelo WhatsApp para conhecer melhor os serviços da empresa. Gostaria de apresentar uma ideia e conversar sobre uma possível solução digital. Poderiam me atender e orientar sobre como solicitar um orçamento?")}`;
+  botaoFlutuante.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("👋 *OLÁ, LF DESENVOLVIMENTO!*\n\nEncontrei vocês pelo site e gostaria de conhecer melhor os serviços.\n\n💻 Tenho uma ideia ou projeto e quero conversar sobre as possibilidades de desenvolvimento.\n\n💰 Gostaria de entender os valores e prazos.\n\n🤝 Podemos iniciar uma conversa?")}`;
   botaoFlutuante.target = "_blank";
   botaoFlutuante.rel = "noopener noreferrer";
 }
