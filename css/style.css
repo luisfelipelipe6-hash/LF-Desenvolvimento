@@ -461,3 +461,10 @@ header .logo span {
     max-width: 100%;
   }
 }
+
+/* TAMANHO DA PRIMEIRA LINHA DO TITULO */
+.hero h1 .titulo-principal {
+  color: #fff;
+  font-size: 0.75em !important;
+  letter-spacing: -1px;
+}
