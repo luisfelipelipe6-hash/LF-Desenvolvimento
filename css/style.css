@@ -468,3 +468,74 @@ header .logo span {
   font-size: 0.75em !important;
   letter-spacing: -1px;
 }
+
+/* PORTFOLIO PREMIUM - LF DESENVOLVIMENTO */
+#portfolio {
+  max-width: 1200px;
+}
+
+#portfolio > h2 {
+  margin-bottom: 12px;
+}
+
+#portfolio > p {
+  margin-bottom: 35px;
+}
+
+.portfolio .portfolio-card {
+  position: relative;
+  min-height: 0;
+  background: linear-gradient(145deg, #102746, #080d16);
+  border: 1px solid rgba(8,123,255,.35);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,.25);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+.portfolio .portfolio-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.portfolio .portfolio-card strong {
+  padding: 20px 20px 6px;
+  font-size: 15px;
+  letter-spacing: .8px;
+}
+
+.portfolio .portfolio-card small {
+  padding: 0 20px 5px;
+  line-height: 1.6;
+  color: #c0cad8;
+}
+
+.portfolio .portfolio-card:hover,
+.portfolio .portfolio-card:focus-visible {
+  transform: translateY(-7px);
+  border-color: #087bff;
+  box-shadow: 0 15px 35px rgba(8,123,255,.16);
+  outline: none;
+}
+
+.portfolio .portfolio-card:hover img {
+  transform: scale(1.05);
+}
+
+.portfolio .portfolio-card:active {
+  transform: scale(.98);
+}
+
+@media(max-width:520px) {
+  .portfolio .portfolio-card img {
+    height: 210px;
+  }
+
+  .portfolio .portfolio-card strong {
+    font-size: 14px;
+  }
+}
