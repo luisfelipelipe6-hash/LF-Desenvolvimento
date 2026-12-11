@@ -171,29 +171,42 @@ document.getElementById("formulario-servico").addEventListener("submit", e => {
     "📝 *7. OUTRAS INFORMAÇÕES*"
   ];
 
-  let mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
+  const secoesPresentes = ordem
+    .filter(secao => grupos[secao])
+    .map(secao =>
+      `${secao}\n${grupos[secao].join("\n")}`
+    );
 
-━━━━━━━━━━━━━━━━━━
+  const data = new Date().toLocaleString("pt-BR");
+
+  const mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
+
+━━━━━━━━━━━━━━━━━━━━
 💻 *LF DESENVOLVIMENTO*
-Sua ideia, nossa criação!
-━━━━━━━━━━━━━━━━━━
+_Sua ideia, nossa criação!_
+━━━━━━━━━━━━━━━━━━━━
 
-📌 *SERVIÇO: ${titulo.textContent}*
+📋 *FICHA DE ATENDIMENTO*
 
-`;
+🛠️ *SERVIÇO SOLICITADO*
+${titulo.textContent.trim()}
 
-  for (const secao of ordem) {
-    if (grupos[secao]) {
-      mensagem += `━━━━━━━━━━━━━━━━━━\n${secao}\n\n${grupos[secao].join("\n")}\n\n`;
-    }
-  }
+━━━━━━━━━━━━━━━━━━━━
 
-  mensagem += `━━━━━━━━━━━━━━━━━━
+${secoesPresentes.join("\n\n━━━━━━━━━━━━━━━━━━━━\n\n")}
 
-📩 Solicitação enviada pelo site LF Desenvolvimento.
+━━━━━━━━━━━━━━━━━━━━
+📅 *DATA DA SOLICITAÇÃO*
+${data}
 
-LF Desenvolvimento
-Sua ideia, nossa criação! ✨`;
+📩 *ORIGEM:* Site oficial LF Desenvolvimento
+
+━━━━━━━━━━━━━━━━━━━━
+🤝 *PRÓXIMA ETAPA*
+Entrar em contato com o cliente para analisar os detalhes e preparar o orçamento.
+
+*LF DESENVOLVIMENTO*
+_Sua ideia, nossa criação!_ ✨`;
 
   window.open(
     `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`,
