@@ -428,3 +428,18 @@ header .logo span {
   .portfolio { grid-template-columns: 1fr; }
   .portfolio .portfolio-card img { height: 200px; }
 }
+
+/* AJUSTE DO TITULO EM CELULARES */
+@media (max-width: 520px) {
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 36px);
+    letter-spacing: -1.5px;
+    line-height: 1.25;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .hero h1 span {
+    display: inline;
+  }
+}
