@@ -806,3 +806,8 @@ header .logo span {
     height: 220px;
   }
 }
+
+/* PROJETOS CLICAVEIS */
+.projetos-destaque .projeto-card {
+  cursor: pointer;
+}

@@ -228,3 +228,23 @@ if (botaoFlutuante) {
   botaoFlutuante.target = "_blank";
   botaoFlutuante.rel = "noopener noreferrer";
 }
+
+// CLIQUE EM QUALQUER PARTE DOS PROJETOS
+document.querySelectorAll('.projetos-destaque .projeto-card').forEach(card => {
+  function abrirWhatsApp() {
+    const link = card.querySelector('.projeto-info a');
+    if (link) window.open(link.href, '_blank', 'noopener');
+  }
+
+  card.addEventListener('click', event => {
+    if (event.target.closest('a')) return;
+    abrirWhatsApp();
+  });
+
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      abrirWhatsApp();
+    }
+  });
+});
