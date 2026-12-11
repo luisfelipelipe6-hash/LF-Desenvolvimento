@@ -179,34 +179,34 @@ document.getElementById("formulario-servico").addEventListener("submit", e => {
 
   const data = new Date().toLocaleString("pt-BR");
 
-  const mensagem = `🚀 *NOVA SOLICITAÇÃO DE ORÇAMENTO*
+  const mensagem = `*NOVA SOLICITAÇÃO DE ORÇAMENTO*
 
 ━━━━━━━━━━━━━━━━━━━━
-💻 *LF DESENVOLVIMENTO*
+*LF DESENVOLVIMENTO*
 _Sua ideia, nossa criação!_
 ━━━━━━━━━━━━━━━━━━━━
 
-📋 *FICHA DE ATENDIMENTO*
+*FICHA DE ATENDIMENTO*
 
-🛠️ *SERVIÇO SOLICITADO*
+*SERVIÇO SOLICITADO*
 ${titulo.textContent.trim()}
 
 ━━━━━━━━━━━━━━━━━━━━
 
-${secoesPresentes.join("\n\n━━━━━━━━━━━━━━━━━━━━\n\n")}
+${secoesPresentes.join("\n\n━━━━━━━━━━━━━━━━━━━━\n\n").replace(/\p{Extended_Pictographic}/gu, "").replace(/[\uFE0F\u200D]/g, "")}
 
 ━━━━━━━━━━━━━━━━━━━━
-📅 *DATA DA SOLICITAÇÃO*
+*DATA DA SOLICITAÇÃO*
 ${data}
 
-📩 *ORIGEM:* Site oficial LF Desenvolvimento
+*ORIGEM:* Site oficial LF Desenvolvimento
 
 ━━━━━━━━━━━━━━━━━━━━
-🤝 *PRÓXIMA ETAPA*
+*PRÓXIMA ETAPA*
 Entrar em contato com o cliente para analisar os detalhes e preparar o orçamento.
 
 *LF DESENVOLVIMENTO*
-_Sua ideia, nossa criação!_ ✨`;
+_Sua ideia, nossa criação!_`;
 
   window.open(
     `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`,
@@ -216,7 +216,7 @@ _Sua ideia, nossa criação!_ ✨`;
 
 const botaoOrcamento = document.getElementById("whatsapp-button");
 if (botaoOrcamento) {
-  botaoOrcamento.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site da LF Desenvolvimento e gostaria de solicitar um orçamento.")}`;
+  botaoOrcamento.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá, equipe LF Desenvolvimento. Acessei o site oficial e gostaria de solicitar um orçamento. Tenho interesse em conhecer os serviços, entender as possibilidades para meu projeto e receber informações sobre prazo e investimento. Poderiam me orientar sobre os próximos passos?")}`;
   botaoOrcamento.target = "_blank";
   botaoOrcamento.rel = "noopener noreferrer";
 }
@@ -224,7 +224,7 @@ if (botaoOrcamento) {
 const botaoFlutuante = document.querySelector(".whatsapp-float");
 
 if (botaoFlutuante) {
-  botaoFlutuante.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Conheci a LF Desenvolvimento pelo site e gostaria de solicitar um orçamento.")}`;
+  botaoFlutuante.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá, equipe LF Desenvolvimento. Estou entrando em contato pelo WhatsApp para conhecer melhor os serviços da empresa. Gostaria de apresentar uma ideia e conversar sobre uma possível solução digital. Poderiam me atender e orientar sobre como solicitar um orçamento?")}`;
   botaoFlutuante.target = "_blank";
   botaoFlutuante.rel = "noopener noreferrer";
 }
