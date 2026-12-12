@@ -929,18 +929,18 @@ header .logo span {
 }
 
 
-/* ENQUADRAMENTO FINAL - LF DESENVOLVIMENTO */
+
+/* FOTOS DO PORTFOLIO SEM ESPAÇO VAZIO */
 #portfolio .portfolio-card img {
-  width: 100% !important;
-  height: 160px !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  background: #050b14 !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: initial !important;
+  object-position: center;
+  background: transparent;
   transform: none !important;
 }
 
-@media (max-width: 520px) {
-  #portfolio .portfolio-card img {
-    height: 140px !important;
-  }
+#portfolio .portfolio-card:hover img {
+  transform: none !important;
 }
