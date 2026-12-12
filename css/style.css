@@ -944,3 +944,8 @@ header .logo span {
 #portfolio .portfolio-card:hover img {
   transform: none !important;
 }
+
+/* APROXIMA O TITULO DA FOTO */
+#portfolio .portfolio-card strong {
+  padding-top: 8px !important;
+}
