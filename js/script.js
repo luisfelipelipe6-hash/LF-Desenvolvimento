@@ -44,6 +44,12 @@ const camposPorServico = {
     ["Quais funções deseja incluir?", "funcoes", "textarea"],
     ["Qual plataforma deseja?", "plataforma", "select", ["Android", "iOS", "Android e iOS"]],
     ["Tem algum aplicativo como referência?", "referencia"]
+  ],
+  "Orçamento geral": [
+    ["Qual serviço você procura?", "servicoDesejado"],
+    ["Conte um pouco sobre sua ideia ou projeto", "descricaoProjeto", "textarea"],
+    ["Qual prazo você tem em mente?", "prazo"],
+    ["Qual investimento pretende fazer?", "investimento"]
   ]
 };
 
@@ -101,8 +107,9 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") fecharFormulario();
 });
 
-document.getElementById("formulario-servico").addEventListener("submit", e => {
+document.getElementById("formulario-servico").addEventListener("submit", async e => {
   e.preventDefault();
+  const janelaWhatsApp = window.open("about:blank", "_blank");
 
   const dados = [...new FormData(e.target).entries()]
     .filter(([chave, valor]) => String(valor).trim());
@@ -221,27 +228,49 @@ Aguardo o contato para analisar minha solicitação, esclarecer dúvidas e receb
 ✨ *LF DESENVOLVIMENTO*
 _Sua ideia, nossa criação!_`;
 
-  window.open(
-    `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`,
-    "_blank"
-  );
+  try {
+    if (!window.db) throw new Error("Firebase Firestore não está disponível.");
+
+    const registro = Object.fromEntries(dados);
+
+    await window.db.collection("orcamentos").add({
+      nome: String(registro.nome || "").trim(),
+      telefone: String(registro.telefone || "").trim(),
+      email: String(registro.email || "").trim(),
+      servico: servico,
+      dados: registro,
+      data: firebase.firestore.FieldValue.serverTimestamp(),
+      status: "novo",
+      origem: "site"
+    });
+
+    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
+    if (janelaWhatsApp) {
+      janelaWhatsApp.location.href = url;
+    } else {
+      window.location.href = url;
+    }
+  } catch (erro) {
+    if (janelaWhatsApp) janelaWhatsApp.close();
+    console.error("Erro ao salvar orçamento:", erro);
+    alert("Não foi possível registrar seu orçamento. Tente novamente.");
+  }
 });
 
 const botaoOrcamento = document.getElementById("whatsapp-button");
-if (botaoOrcamento) {
-  botaoOrcamento.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("🚀 *OLÁ! QUERO INICIAR UM PROJETO COM A LF DESENVOLVIMENTO*\n\nConheci o trabalho de vocês pelo site oficial e gostaria de receber atendimento para desenvolver uma solução digital.\n\n💡 *MINHA IDEIA*\nGostaria de conhecer os serviços disponíveis e entender qual solução melhor atende à minha necessidade.\n\n📋 Gostaria de receber informações sobre etapas, prazo de desenvolvimento e investimento.\n\n🤝 Podemos conversar sobre meu projeto?\n\n*LF DESENVOLVIMENTO*\n_Sua ideia, nossa criação!_")}`;
-  botaoOrcamento.target = "_blank";
-  botaoOrcamento.rel = "noopener noreferrer";
-}
-
 const botaoFlutuante = document.querySelector(".whatsapp-float");
 
-if (botaoFlutuante) {
-  const mensagemFlutuante = "\u{1F44B} *OLÁ, LF DESENVOLVIMENTO!*\n\nEncontrei vocês pelo site e gostaria de conhecer melhor os serviços oferecidos.\n\n\u{1F4A1} Tenho uma ideia ou projeto e quero transformá-lo em uma solução digital profissional.\n\n\u{1F3AF} Gostaria de conversar sobre as possibilidades e conhecer as soluções disponíveis.\n\n\u{1F4B0} Também quero receber informações sobre valores e prazos de entrega.\n\n\u{1F91D} Podemos iniciar uma conversa?\n\n\u{1F4BB} *LF DESENVOLVIMENTO*\n_Sua ideia, nossa criação!_";
-  botaoFlutuante.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagemFlutuante)}`;
-  botaoFlutuante.target = "_blank";
-  botaoFlutuante.rel = "noopener noreferrer";
-}
+[botaoOrcamento, botaoFlutuante].forEach(botao => {
+  if (botao) {
+    botao.href = "#formulario-modal";
+    botao.removeAttribute("target");
+    botao.removeAttribute("rel");
+    botao.addEventListener("click", e => {
+      e.preventDefault();
+      abrirFormulario("Orçamento geral");
+    });
+  }
+});
 
 // CLIQUE EM QUALQUER PARTE DOS PROJETOS
 document.querySelectorAll('.projetos-destaque .projeto-card').forEach(card => {
@@ -268,8 +297,9 @@ document.querySelectorAll('.projetos-destaque .projeto-card').forEach(card => {
 const formularioAvaliacao = document.getElementById("formulario-avaliacao");
 
 if (formularioAvaliacao) {
-  formularioAvaliacao.addEventListener("submit", event => {
+  formularioAvaliacao.addEventListener("submit", async event => {
     event.preventDefault();
+    const janelaWhatsApp = window.open("about:blank", "_blank");
 
     const dados = new FormData(formularioAvaliacao);
     const nome = String(dados.get("nome") || "").trim();
@@ -288,13 +318,31 @@ ${comentario}
 
 Recebida pelo formulário do site.`;
 
-    window.open(
-      `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`,
-      "_blank",
-      "noopener"
-    );
+    try {
+      if (!window.db) throw new Error("Firebase Firestore não está disponível.");
 
-    formularioAvaliacao.hidden = true;
-    document.getElementById("avaliacao-confirmacao").hidden = false;
+      await window.db.collection("avaliacoes").add({
+        nome: nome,
+        estrelas: Number(estrelas),
+        comentario: comentario,
+        data: firebase.firestore.FieldValue.serverTimestamp(),
+        status: "pendente",
+        origem: "site"
+      });
+
+      const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
+      if (janelaWhatsApp) {
+        janelaWhatsApp.location.href = url;
+      } else {
+        window.location.href = url;
+      }
+
+      formularioAvaliacao.hidden = true;
+      document.getElementById("avaliacao-confirmacao").hidden = false;
+    } catch (erro) {
+      if (janelaWhatsApp) janelaWhatsApp.close();
+      console.error("Erro ao salvar avaliação:", erro);
+      alert("Não foi possível enviar sua avaliação. Tente novamente.");
+    }
   });
 }

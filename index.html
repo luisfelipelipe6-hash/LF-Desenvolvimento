@@ -221,7 +221,7 @@
 <small>VAMOS CRIAR JUNTOS?</small>
 <h2>Seu próximo projeto começa <span>aqui.</span></h2>
 <p>Conte sua ideia. Vamos encontrar a solução ideal para você.</p>
-<a class="btn" id="whatsapp-button" href="https://wa.me/5517991828320?text=Ol%C3%A1%21%20Conheci%20a%20LF%20Desenvolvimento%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.">SOLICITAR ORÇAMENTO</a>
+<a class="btn" id="whatsapp-button" href="#formulario-modal">SOLICITAR ORÇAMENTO</a>
 </section>
 </main>
 
@@ -269,13 +269,14 @@
 <small>Sua ideia, nossa criação!</small>
 <small>© <span id="year"></span> Todos os direitos reservados.</small>
 </footer>
-<script src="js/script.js?v=765" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/script.js?v=767" defer></script>
 
 <a class="whatsapp-float"
-   href="https://wa.me/5517991828320?text=Ol%C3%A1%21%20Conheci%20a%20LF%20Desenvolvimento%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Solicitar orçamento pelo WhatsApp">
+   href="#formulario-modal"
+   aria-label="Solicitar orçamento pelo formulário">
   <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
     <path d="M16 .5A15.5 15.5 0 0 0 2.7 24L.5 31.5l7.7-2A15.5 15.5 0 1 0 16 .5zm0 28a12.4 12.4 0 0 1-6.3-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.5 12.5 0 1 1 16 28.5zm6.9-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
   </svg>
