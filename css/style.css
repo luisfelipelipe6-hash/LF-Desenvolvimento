@@ -927,3 +927,20 @@ header .logo span {
     height: 135px;
   }
 }
+
+
+/* ENQUADRAMENTO FINAL - LF DESENVOLVIMENTO */
+#portfolio .portfolio-card img {
+  width: 100% !important;
+  height: 160px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #050b14 !important;
+  transform: none !important;
+}
+
+@media (max-width: 520px) {
+  #portfolio .portfolio-card img {
+    height: 140px !important;
+  }
+}
