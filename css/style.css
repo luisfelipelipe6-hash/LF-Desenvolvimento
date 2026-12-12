@@ -949,3 +949,25 @@ header .logo span {
 #portfolio .portfolio-card strong {
   padding-top: 8px !important;
 }
+
+/* ANIMACAO SUAVE DO WHATSAPP FLUTUANTE */
+@keyframes lf-whatsapp-pulse {
+  0%, 100% {
+    box-shadow: 0 5px 20px rgba(0,0,0,.4),
+                0 0 0 0 rgba(37,211,102,.45);
+  }
+  50% {
+    box-shadow: 0 5px 20px rgba(0,0,0,.4),
+                0 0 0 12px rgba(37,211,102,0);
+  }
+}
+
+.whatsapp-float {
+  animation: lf-whatsapp-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    animation: none;
+  }
+}
