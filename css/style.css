@@ -966,3 +966,116 @@ header .logo span {
 .whatsapp-float {
   animation: lf-whatsapp-float 1.5s ease-in-out infinite !important;
 }
+
+
+/* SECAO DE AVALIACOES */
+.avaliacoes {
+  padding: 75px 20px;
+  background: linear-gradient(180deg, #050b14, #080d16);
+  border-top: 1px solid #16345a;
+}
+.avaliacoes-container {
+  max-width: 720px;
+  margin: auto;
+}
+.avaliacoes-container > small {
+  color: #42a5ff;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.avaliacoes-container h2 {
+  margin: 15px 0;
+  color: #fff;
+  font-size: clamp(27px, 5vw, 40px);
+}
+.avaliacoes-container h2 span { color: #42a5ff; }
+.avaliacoes-intro {
+  color: #aaa;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+#formulario-avaliacao {
+  padding: 28px;
+  border: 1px solid #164477;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #0b192b, #080d16);
+}
+.avaliacao-campo { margin-bottom: 22px; }
+.avaliacao-campo > label {
+  display: block;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.avaliacao-campo input[type="text"],
+.avaliacao-campo textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #24466d;
+  border-radius: 8px;
+  background: #050b14;
+  color: #fff;
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+.avaliacao-campo input:focus,
+.avaliacao-campo textarea:focus { border-color: #42a5ff; }
+.avaliacao-campo textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.estrelas-selecao {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.estrelas-selecao input {
+  position: absolute;
+  opacity: 0;
+}
+.estrelas-selecao label {
+  color: #596273;
+  font-size: 38px;
+  cursor: pointer;
+  transition: color .2s, transform .2s;
+}
+.estrelas-selecao label:hover,
+.estrelas-selecao label:hover ~ label,
+.estrelas-selecao input:checked ~ label { color: #ffc83d; }
+.estrelas-selecao label:hover { transform: scale(1.12); }
+.estrelas-selecao input:focus-visible + label {
+  outline: 2px solid #42a5ff;
+  outline-offset: 4px;
+}
+.avaliacao-ajuda {
+  display: block;
+  color: #999;
+  margin-top: 8px;
+}
+.btn-avaliacao {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #075fca, #168cff);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-avaliacao:hover { filter: brightness(1.15); }
+.avaliacao-confirmacao {
+  padding: 25px;
+  border: 1px solid #164477;
+  border-radius: 12px;
+  background: #0b192b;
+  color: #fff;
+  text-align: center;
+  line-height: 1.7;
+}
+@media (max-width: 520px) {
+  .avaliacoes { padding: 55px 16px; }
+  #formulario-avaliacao { padding: 20px 16px; }
+  .estrelas-selecao label { font-size: 34px; }
+}

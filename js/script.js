@@ -262,3 +262,39 @@ document.querySelectorAll('.projetos-destaque .projeto-card').forEach(card => {
     }
   });
 });
+
+
+// AVALIACOES DOS CLIENTES
+const formularioAvaliacao = document.getElementById("formulario-avaliacao");
+
+if (formularioAvaliacao) {
+  formularioAvaliacao.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const dados = new FormData(formularioAvaliacao);
+    const nome = String(dados.get("nome") || "").trim();
+    const estrelas = dados.get("estrelas");
+    const comentario = String(dados.get("comentario") || "").trim();
+
+    if (!nome || !estrelas || !comentario) return;
+
+    const mensagem = `⭐ NOVA AVALIAÇÃO - LF DESENVOLVIMENTO
+
+Cliente: ${nome}
+Nota: ${estrelas}/5 estrelas
+
+Comentário:
+${comentario}
+
+Recebida pelo formulário do site.`;
+
+    window.open(
+      `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`,
+      "_blank",
+      "noopener"
+    );
+
+    formularioAvaliacao.hidden = true;
+    document.getElementById("avaliacao-confirmacao").hidden = false;
+  });
+}
