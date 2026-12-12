@@ -811,3 +811,98 @@ header .logo span {
 .projetos-destaque .projeto-card {
   cursor: pointer;
 }
+
+
+/* CREDIBILIDADE E DIFERENCIAIS */
+.credibilidade {
+  max-width: none;
+  background: linear-gradient(180deg, #080d16, #050505);
+}
+
+.credibilidade > p {
+  max-width: 720px;
+}
+
+.credibilidade-grid,
+.etapas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.credibilidade-grid article {
+  padding: 25px 22px;
+  min-height: 205px;
+  background: linear-gradient(145deg, #101d30, #101010);
+  border: 1px solid #16345a;
+  border-radius: 10px;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.credibilidade-grid article:hover {
+  transform: translateY(-6px);
+  border-color: #087bff;
+}
+
+.credibilidade-grid article b {
+  font-size: 30px;
+}
+
+.credibilidade-grid h3,
+.etapas-grid h3 {
+  font: 700 16px Montserrat, sans-serif;
+  margin: 13px 0 8px;
+}
+
+.credibilidade-grid article p,
+.etapas-grid p {
+  color: #aaa49a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.etapas-projeto {
+  margin-top: 75px;
+  padding-top: 45px;
+  border-top: 1px solid #16345a;
+}
+
+.etapas-projeto h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.etapas-grid > div {
+  padding: 20px;
+  border-left: 2px solid #087bff;
+  background: #101010;
+  border-radius: 0 8px 8px 0;
+}
+
+.etapas-grid strong {
+  color: #087bff;
+  font: 800 25px Montserrat, sans-serif;
+}
+
+@media (max-width: 800px) {
+  .credibilidade-grid,
+  .etapas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .credibilidade-grid,
+  .etapas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .credibilidade-grid article {
+    min-height: auto;
+  }
+
+  .etapas-projeto {
+    margin-top: 50px;
+    padding-top: 30px;
+  }
+}
