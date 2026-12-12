@@ -906,3 +906,24 @@ header .logo span {
     padding-top: 30px;
   }
 }
+
+/* ENQUADRAMENTO COMPLETO DAS FOTOS DO PORTFOLIO */
+.portfolio .portfolio-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  object-position: center;
+  background: #050b14;
+  transform: none;
+}
+
+.portfolio .portfolio-card:hover img {
+  transform: none;
+}
+
+@media (max-width: 520px) {
+  .portfolio .portfolio-card img {
+    height: 135px;
+  }
+}
