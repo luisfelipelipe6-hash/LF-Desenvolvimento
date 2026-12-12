@@ -237,7 +237,8 @@ if (botaoOrcamento) {
 const botaoFlutuante = document.querySelector(".whatsapp-float");
 
 if (botaoFlutuante) {
-  botaoFlutuante.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent("👋 *OLÁ, LF DESENVOLVIMENTO!*\n\nEncontrei vocês pelo site e gostaria de conhecer melhor os serviços.\n\n💻 Tenho uma ideia ou projeto e quero conversar sobre as possibilidades de desenvolvimento.\n\n💰 Gostaria de entender os valores e prazos.\n\n🤝 Podemos iniciar uma conversa?")}`;
+  const mensagemFlutuante = "\u{1F44B} *OLÁ, LF DESENVOLVIMENTO!*\n\nEncontrei vocês pelo site e gostaria de conhecer melhor os serviços oferecidos.\n\n\u{1F4A1} Tenho uma ideia ou projeto e quero transformá-lo em uma solução digital profissional.\n\n\u{1F3AF} Gostaria de conversar sobre as possibilidades e conhecer as soluções disponíveis.\n\n\u{1F4B0} Também quero receber informações sobre valores e prazos de entrega.\n\n\u{1F91D} Podemos iniciar uma conversa?\n\n\u{1F4BB} *LF DESENVOLVIMENTO*\n_Sua ideia, nossa criação!_";
+  botaoFlutuante.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagemFlutuante)}`;
   botaoFlutuante.target = "_blank";
   botaoFlutuante.rel = "noopener noreferrer";
 }
