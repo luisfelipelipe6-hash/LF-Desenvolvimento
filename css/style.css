@@ -1079,3 +1079,7 @@ header .logo span {
   #formulario-avaliacao { padding: 20px 16px; }
   .estrelas-selecao label { font-size: 34px; }
 }
+
+/* PAINEL ADM INTEGRADO */
+#lf-admin-open {font-family:inherit}
+#lf-admin [hidden] {display:none!important}
