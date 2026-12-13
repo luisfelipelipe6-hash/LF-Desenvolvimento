@@ -204,6 +204,61 @@
         <div id="adm-conteudo" class="adm-sec">Selecione uma área.</div>
       </div>
     </div>`;
+
+  // LF_CORRECAO_ADM_OLHO_DUPLICADO
+  (() => {
+    const corrigirAdm = () => {
+      const botoes = document.querySelectorAll("#lf-admin-open");
+      botoes.forEach((b, i) => {
+        if (i > 0) b.remove();
+      });
+
+      const estilo = document.getElementById("lf-correcao-adm-estilo");
+      if (!estilo) {
+        const css = document.createElement("style");
+        css.id = "lf-correcao-adm-estilo";
+        css.textContent = `
+          #lf-admin .adm-senha-container {
+            display:flex!important; align-items:center!important;
+            gap:8px!important; width:100%!important;
+          }
+          #lf-admin .adm-senha-container input {
+            flex:1 1 auto!important; min-width:0!important;
+          }
+          #lf-admin #adm-ver-senha {
+            display:flex!important; visibility:visible!important;
+            opacity:1!important; flex:0 0 52px!important;
+            width:52px!important; min-width:52px!important;
+            height:48px!important; padding:0!important;
+            margin:8px 0 18px!important; position:relative!important;
+            z-index:20!important; color:white!important;
+            background:#142a43!important; border:1px solid #48a5ff!important;
+            font-size:22px!important; align-items:center!important;
+            justify-content:center!important;
+          }`;
+        document.head.appendChild(css);
+      }
+    };
+
+    corrigirAdm();
+    document.addEventListener("click", e => {
+      if (e.target && e.target.closest("#adm-ver-senha")) {
+        const campo = document.getElementById("adm-senha");
+        const olho = document.getElementById("adm-ver-senha");
+        if (!campo || !olho) return;
+        const mostrar = campo.type === "password";
+        campo.type = mostrar ? "text" : "password";
+        olho.textContent = mostrar ? "🙈" : "👁️";
+        olho.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+        olho.setAttribute("aria-pressed", String(mostrar));
+      }
+    });
+
+    new MutationObserver(corrigirAdm).observe(document.documentElement, {
+      childList:true, subtree:true
+    });
+  })();
+
   document.body.appendChild(painel);
 
   const $ = id => document.getElementById(id);
