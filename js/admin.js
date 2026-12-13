@@ -145,7 +145,10 @@
           <label>E-mail</label>
           <input id="adm-email" type="email" autocomplete="username" required>
           <label>Senha</label>
-          <input id="adm-senha" type="password" autocomplete="current-password" required>
+          <div class="adm-senha-container">
+            <input id="adm-senha" type="password" autocomplete="current-password" required>
+            <button type="button" id="adm-ver-senha" aria-label="Mostrar senha" aria-pressed="false">👁️</button>
+          </div>
           <button type="submit">ENTRAR NO PAINEL</button>
           <button type="button" id="adm-fechar" class="adm-danger">FECHAR</button>
         </form>
@@ -207,6 +210,16 @@
   botao.addEventListener("click", abrir);
   $("adm-fechar").addEventListener("click", fechar);
   $("adm-fechar-painel").addEventListener("click", fechar);
+
+  $("adm-ver-senha").addEventListener("click", () => {
+    const campo = $("adm-senha");
+    const mostrar = campo.type === "password";
+
+    campo.type = mostrar ? "text" : "password";
+    $("adm-ver-senha").textContent = mostrar ? "🙈" : "👁️";
+    $("adm-ver-senha").setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+    $("adm-ver-senha").setAttribute("aria-pressed", String(mostrar));
+  });
 
   $("adm-login-form").addEventListener("submit", async e => {
     e.preventDefault();
