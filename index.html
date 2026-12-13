@@ -8,6 +8,99 @@
 <title>LF Desenvolvimento</title>
 <link rel="icon" type="image/png" href="imagens/favicon.png?v=1">
 <link rel="stylesheet" href="css/style.css?v=20261211-10">
+
+<style id="lf-adm-visual-profissional">
+/* LF-ADM-VISUAL-PROFISSIONAL */
+#lf-admin, #lf-admin * {
+  box-sizing: border-box;
+}
+#lf-admin {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+#lf-admin h1 {
+  font-size: clamp(30px, 7vw, 52px) !important;
+  line-height: 1.12 !important;
+  overflow-wrap: anywhere;
+  letter-spacing: -1px;
+}
+#lf-admin #adm-dashboard h2 {
+  color: #55aaff !important;
+  font-size: clamp(25px, 6vw, 36px) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 24px !important;
+}
+#lf-admin #adm-dashboard label {
+  display: block;
+  color: #dce8f5;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+#lf-admin #adm-dashboard input,
+#lf-admin #adm-dashboard textarea,
+#lf-admin #adm-dashboard select {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 52px;
+  padding: 15px 16px !important;
+  color: #f4f8ff !important;
+  background: #0b1929 !important;
+  border: 1px solid #294765 !important;
+  border-radius: 13px !important;
+  font-size: 16px !important;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+#lf-admin #adm-dashboard textarea {
+  min-height: 140px;
+  line-height: 1.55;
+  resize: vertical;
+}
+#lf-admin #adm-dashboard input:focus,
+#lf-admin #adm-dashboard textarea:focus,
+#lf-admin #adm-dashboard select:focus {
+  border-color: #48a5ff !important;
+  background: #10243a !important;
+  box-shadow: 0 0 0 3px rgba(72,165,255,.16) !important;
+}
+#lf-admin #adm-dashboard input::placeholder,
+#lf-admin #adm-dashboard textarea::placeholder {
+  color: #8295aa;
+}
+#lf-admin #adm-dashboard section,
+#lf-admin #adm-dashboard .adm-card,
+#lf-admin #adm-dashboard .adm-section {
+  border: 1px solid #294765;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#101f31,#091522);
+  box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  padding: 22px;
+  margin: 20px 0;
+}
+#lf-admin #adm-dashboard button {
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  transition: transform .18s, filter .18s;
+}
+#lf-admin #adm-dashboard button:active {
+  transform: scale(.97);
+}
+@media(max-width:600px) {
+  #lf-admin #adm-dashboard section,
+  #lf-admin #adm-dashboard .adm-card,
+  #lf-admin #adm-dashboard .adm-section {
+    padding: 17px;
+    border-radius: 16px;
+  }
+  #lf-admin #adm-dashboard h2 {
+    overflow-wrap: anywhere;
+  }
+}
+</style>
+
 </head>
 <body>
 <header>
