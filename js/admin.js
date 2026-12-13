@@ -14,8 +14,9 @@
 
     #lf-admin {
       position:fixed;inset:0;z-index:99999;
-      background:#070b12;color:#f4f6fb;
-      display:none;overflow-y:auto;overflow-x:hidden;
+      background:radial-gradient(ellipse at top,#252015 0%,#0b0b0a 48%,#050505 100%);
+      color:#f5f1e7;display:none;
+      overflow-y:auto;overflow-x:hidden;
       padding:clamp(12px,3vw,28px);
       font-family:Arial,sans-serif;
     }
@@ -23,33 +24,33 @@
     #lf-admin * {box-sizing:border-box;min-width:0;}
 
     #lf-admin .adm-wrap {
-      width:100%;max-width:1050px;
+      width:100%;max-width:1150px;
       margin:clamp(12px,4vh,40px) auto;
     }
 
     #lf-admin h1 {
       font-size:clamp(25px,5vw,42px);
       line-height:1.15;overflow-wrap:anywhere;
-      color:#48a5ff;margin:0 0 18px;
+      color:#e3c477;margin:0 0 18px;
+      letter-spacing:1px;
     }
 
     #lf-admin h2 {
       font-size:clamp(21px,4vw,30px);
       line-height:1.2;overflow-wrap:anywhere;
-      color:#48a5ff;margin:12px 0 18px;
+      color:#dfbd68;margin:12px 0 18px;
     }
 
     #lf-admin p {line-height:1.6;overflow-wrap:anywhere;}
-
-    #lf-admin .adm-muted {color:#aab8c8;}
+    #lf-admin .adm-muted {color:#b9b2a2;}
 
     #lf-admin .adm-sec {
-      background:linear-gradient(145deg,#111d2d,#0b1421);
-      border:1px solid #29415e;
+      background:linear-gradient(145deg,#191710,#0d0d0b);
+      border:1px solid #574724;
       border-radius:18px;
       padding:clamp(16px,3vw,28px);
       margin:16px 0;
-      box-shadow:0 12px 35px #0005;
+      box-shadow:0 15px 40px #0008;
     }
 
     #lf-admin .adm-login {
@@ -62,92 +63,90 @@
     #lf-admin select {
       display:block;width:100%;max-width:100%;
       padding:14px;margin:8px 0 18px;
-      background:#0b1523;color:#fff;
-      border:1px solid #385778;border-radius:10px;
+      background:#11100c;color:#fff;
+      border:1px solid #65532d;border-radius:10px;
       font:inherit;font-size:16px;
-    }
-
-    #lf-admin .adm-senha-container {
-      display:flex;
-      align-items:center;
-      gap:8px;
-      width:100%;
-    }
-
-    #lf-admin .adm-senha-container input {
-      flex:1;
-      width:100%;
-      min-width:0;
-      margin:8px 0 18px;
-    }
-
-    #lf-admin #adm-ver-senha {
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      flex:0 0 52px;
-      width:52px;
-      min-width:52px;
-      height:48px;
-      padding:0;
-      margin:8px 0 18px;
-      background:#142a43;
-      border:1px solid #48a5ff;
-      color:white;
-      font-size:22px;
-      display:inline-flex!important;
-      visibility:visible!important;
-      opacity:1!important;
-      position:relative;
-      z-index:2;
     }
 
     #lf-admin input:focus,
     #lf-admin textarea:focus,
     #lf-admin select:focus {
-      outline:2px solid #2389ed;
-      border-color:#48a5ff;
+      outline:2px solid #c9a44f;
+      border-color:#e0bd68;
+    }
+
+    #lf-admin .adm-senha-container {
+      display:flex;align-items:center;gap:8px;width:100%;
+    }
+
+    #lf-admin .adm-senha-container input {
+      flex:1;width:100%;min-width:0;margin:8px 0 18px;
+    }
+
+    #lf-admin #adm-ver-senha {
+      display:flex;align-items:center;justify-content:center;
+      flex:0 0 52px;width:52px;min-width:52px;height:48px;
+      padding:0;margin:8px 0 18px;
+      background:#302718;border:1px solid #c9a44f;
+      color:#f5dfaa;font-size:22px;
     }
 
     #lf-admin button {
       min-height:44px;padding:12px 18px;
       margin:5px 5px 5px 0;
-      border:1px solid transparent;border-radius:10px;
-      background:#087be5;color:white;
-      font-size:14px;font-weight:800;
-      cursor:pointer;
+      border:1px solid #c5a04c;border-radius:10px;
+      background:linear-gradient(135deg,#d8b765,#a98232);
+      color:#17130a;font-size:14px;font-weight:800;
+      cursor:pointer;transition:all .2s ease;
+    }
+
+    #lf-admin button:hover {
+      filter:brightness(1.12);
+      box-shadow:0 5px 18px #c5a04c30;
+      transform:translateY(-1px);
     }
 
     #lf-admin button:active {transform:scale(.98);}
-
-    #lf-admin .adm-danger {background:#a52b37;}
+    #lf-admin .adm-danger {
+      background:linear-gradient(135deg,#8e3030,#5d1d1d);
+      border-color:#a94b43;color:#fff;
+    }
 
     #lf-admin .adm-tabs {
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
-      gap:10px;margin:22px 0;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:12px;margin:24px 0;
     }
 
     #lf-admin .adm-tabs button {
-      width:100%;min-height:54px;margin:0;
-      background:#142a43;border:1px solid #294969;
-      color:#e9f3ff;
+      width:100%;min-height:58px;margin:0;
+      background:linear-gradient(145deg,#211d13,#14120d);
+      border:1px solid #66532b;color:#e8d39e;
+      letter-spacing:.3px;
     }
 
     #lf-admin .adm-tabs button:hover {
-      background:#19436b;border-color:#48a5ff;
+      background:linear-gradient(145deg,#403319,#211a0e);
+      border-color:#e0bd68;color:#fff;
     }
 
     #lf-admin .adm-item {
-      padding:16px 10px;
-      border-bottom:1px solid #29415e;
+      padding:18px 14px;
+      margin:12px 0;
+      background:#12110d;
+      border:1px solid #39301d;
+      border-radius:12px;
       overflow-wrap:anywhere;
     }
 
+    #lf-admin .adm-item b {color:#e5c477;}
+    #lf-admin hr {border:0;border-top:1px solid #574724;margin:22px 0;}
     #lf-admin [hidden] {display:none!important;}
+    #lf-admin #adm-erro {color:#ff8585;overflow-wrap:anywhere;}
 
-    #lf-admin #adm-erro {
-      color:#ff8585;overflow-wrap:anywhere;
+    #lf-admin #adm-dashboard > h1 {
+      padding-bottom:18px;
+      border-bottom:1px solid #574724;
     }
 
     @media(max-width:600px) {
@@ -156,8 +155,129 @@
       #lf-admin .adm-sec {padding:17px 14px;border-radius:14px;}
       #lf-admin .adm-login {margin:7vh auto;}
       #lf-admin .adm-tabs {grid-template-columns:repeat(2,minmax(0,1fr));}
-      #lf-admin .adm-tabs button {font-size:13px;padding:11px 5px;}
+      #lf-admin .adm-tabs button {font-size:12px;padding:11px 5px;}
       #lf-admin button {max-width:100%;}
+    }
+
+
+    /* LF ADM - REFORMA PROFISSIONAL */
+    #lf-admin .adm-wrap {
+      max-width:1500px;
+      width:100%;
+      margin:12px auto 50px;
+    }
+
+    #lf-admin #adm-dashboard {
+      width:100%;
+      padding:clamp(8px,2vw,28px);
+    }
+
+    #lf-admin #adm-dashboard > h1 {
+      font-size:clamp(28px,4vw,44px);
+      border:0;
+      padding:12px 0 4px;
+      margin-bottom:4px;
+    }
+
+    #lf-admin #adm-identidade {
+      margin-bottom:22px;
+      color:#c8b98f;
+    }
+
+    #lf-admin .adm-tabs {
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:8px;
+      padding:10px 0 18px;
+      margin:12px 0 20px;
+      border-bottom:1px solid #574724;
+    }
+
+    #lf-admin .adm-tabs button {
+      min-height:54px;
+      border-radius:9px;
+      background:#17150f;
+      border:1px solid #514326;
+      font-size:13px;
+      transition:.2s;
+    }
+
+    #lf-admin .adm-tabs button:hover {
+      background:#302719;
+      transform:translateY(-2px);
+    }
+
+    #lf-admin #adm-conteudo.adm-sec {
+      padding:clamp(12px,2vw,26px);
+      margin:0;
+      border:0;
+      border-top:1px solid #4d4027;
+      border-radius:0;
+      background:transparent;
+      box-shadow:none;
+    }
+
+    #lf-admin #adm-conteudo h2 {
+      font-size:clamp(23px,3vw,32px);
+      margin:8px 0 24px;
+    }
+
+    #lf-admin .adm-item {
+      display:block;
+      padding:20px;
+      margin:0;
+      border:0;
+      border-bottom:1px solid #403721;
+      border-radius:0;
+      background:linear-gradient(90deg,#17150f,#0d0d0b);
+      transition:background .2s;
+    }
+
+    #lf-admin .adm-item:hover {
+      background:#211d13;
+    }
+
+    #lf-admin .adm-item b {
+      font-size:16px;
+    }
+
+    #lf-admin #adm-dashboard > button {
+      min-width:130px;
+    }
+
+    #lf-admin {
+      scroll-behavior:smooth;
+      overscroll-behavior:contain;
+    }
+
+    #lf-admin .adm-sec,
+    #lf-admin .adm-item {
+      overflow-wrap:anywhere;
+    }
+
+    @media(min-width:1000px) {
+      #lf-admin #adm-conteudo {
+        min-height:65vh;
+      }
+      #lf-admin .adm-item {
+        padding:22px 26px;
+      }
+    }
+
+    @media(max-width:700px) {
+      #lf-admin #adm-dashboard {
+        padding:4px;
+      }
+      #lf-admin .adm-tabs {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+      }
+      #lf-admin .adm-tabs button {
+        min-height:50px;
+      }
+      #lf-admin .adm-item {
+        padding:17px 10px;
+      }
     }
 
   `;
@@ -232,7 +352,7 @@
             height:48px!important; padding:0!important;
             margin:8px 0 18px!important; position:relative!important;
             z-index:20!important; color:white!important;
-            background:#142a43!important; border:1px solid #48a5ff!important;
+            background:#2b2416!important; border:1px solid #d8b45c!important;
             font-size:22px!important; align-items:center!important;
             justify-content:center!important;
           }`;
