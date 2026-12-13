@@ -95,6 +95,11 @@
       border:1px solid #48a5ff;
       color:white;
       font-size:22px;
+      display:inline-flex!important;
+      visibility:visible!important;
+      opacity:1!important;
+      position:relative;
+      z-index:2;
     }
 
     #lf-admin input:focus,
@@ -203,6 +208,16 @@
 
   const $ = id => document.getElementById(id);
 
+  $("adm-ver-senha").addEventListener("click", () => {
+    const campo = $("adm-senha");
+    const mostrar = campo.type === "password";
+
+    campo.type = mostrar ? "text" : "password";
+    $("adm-ver-senha").textContent = mostrar ? "🙈" : "👁️";
+    $("adm-ver-senha").setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+    $("adm-ver-senha").setAttribute("aria-pressed", String(mostrar));
+  });
+
   // O botão ADM permanece disponível mesmo se o Firebase falhar.
   if (!db || !auth) {
     botao.addEventListener("click", () => {
@@ -241,15 +256,6 @@
   $("adm-fechar").addEventListener("click", fechar);
   $("adm-fechar-painel").addEventListener("click", fechar);
 
-  $("adm-ver-senha").addEventListener("click", () => {
-    const campo = $("adm-senha");
-    const mostrar = campo.type === "password";
-
-    campo.type = mostrar ? "text" : "password";
-    $("adm-ver-senha").textContent = mostrar ? "🙈" : "👁️";
-    $("adm-ver-senha").setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
-    $("adm-ver-senha").setAttribute("aria-pressed", String(mostrar));
-  });
 
   $("adm-login-form").addEventListener("submit", async e => {
     e.preventDefault();
