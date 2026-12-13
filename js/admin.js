@@ -67,6 +67,36 @@
       font:inherit;font-size:16px;
     }
 
+    #lf-admin .adm-senha-container {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      width:100%;
+    }
+
+    #lf-admin .adm-senha-container input {
+      flex:1;
+      width:100%;
+      min-width:0;
+      margin:8px 0 18px;
+    }
+
+    #lf-admin #adm-ver-senha {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 52px;
+      width:52px;
+      min-width:52px;
+      height:48px;
+      padding:0;
+      margin:8px 0 18px;
+      background:#142a43;
+      border:1px solid #48a5ff;
+      color:white;
+      font-size:22px;
+    }
+
     #lf-admin input:focus,
     #lf-admin textarea:focus,
     #lf-admin select:focus {
