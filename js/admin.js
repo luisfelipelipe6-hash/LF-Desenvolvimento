@@ -128,11 +128,10 @@
   `;
   document.head.appendChild(estilo);
 
-  const botao = document.createElement("button");
-  botao.id = "lf-admin-open";
-  botao.textContent = "⚙️ ADM";
-  botao.type = "button";
-  document.querySelector("#nav")?.appendChild(botao);
+  const botao = document.querySelector("#lf-admin-open");
+  if (!botao) {
+    console.error("Botão ADM não encontrado no HTML.");
+  }
 
   const painel = document.createElement("div");
   painel.id = "lf-admin";
