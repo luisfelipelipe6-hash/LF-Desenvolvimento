@@ -602,3 +602,45 @@ input{height:66px;border-radius:21px;font-size:20px}
     height: 230px;
   }
 }
+
+
+/* LF ADM - TEMA AZUL */
+:root {
+ --black:#020817;
+ --blue:#087BFF;
+ --primary:#087BFF;
+ --accent:#00BFFF;
+ --surface:#07172D;
+ --card:#07172D;
+ --gold:#087BFF;
+ --text:#F4F8FF;
+ --muted:#A9BCD5;
+ color-scheme:dark;
+}
+html,body {
+ background:#020817 !important;
+ color:#F4F8FF !important;
+}
+header,.header,.topbar,.sidebar,.login-card,.login-box,
+.login-container,.login-panel,.login-screen,.card,.stat,
+.stat-card,.dashboard-card,.modal-content,form {
+ background-color:#07172D !important;
+ border-color:#087BFF !important;
+}
+h1,h2,h3,h4,.brand,.logo,.highlight {
+ color:#F4F8FF !important;
+}
+button,.btn,input[type=submit] {
+ background:#087BFF !important;
+ color:#FFFFFF !important;
+ border-color:#087BFF !important;
+}
+input,select,textarea {
+ background:#020817 !important;
+ color:#FFFFFF !important;
+ border-color:#087BFF !important;
+}
+a { color:#00BFFF; }
+button:hover,.btn:hover {
+ background:#0056C9 !important;
+}
