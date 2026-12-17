@@ -1,0 +1,534 @@
+*{box-sizing:border-box}
+:root{--blue:#078cff;--cyan:#00c8ff;--bg:#020817}
+body{margin:0;background:#020817;color:#f5f8ff;font-family:Arial,Helvetica,sans-serif}
+.screen{min-height:100vh;position:relative;overflow:hidden;background:
+radial-gradient(ellipse at 35% 30%,#06265c 0,transparent 48%),
+linear-gradient(135deg,#020817,#010611 70%,#03102a)}
+.screen:before,.screen:after{content:"";position:absolute;width:190px;height:150%;top:-20%;right:5%;transform:rotate(42deg);background:linear-gradient(90deg,transparent,#063c9b55,#087dff88,transparent);pointer-events:none}
+.screen:after{right:-5%;width:65px;background:#0756bd44}
+.login-screen{display:flex;align-items:center;justify-content:center;padding:28px 5.5%;min-height:100svh}
+.login-card{position:relative;z-index:1;width:100%;max-width:550px;padding:48px 6%;border:1.5px solid #087dff;border-radius:34px;background:linear-gradient(145deg,#061a37ee,#020b1cee);box-shadow:0 0 22px #087dff55,inset 0 0 25px #087dff18}
+.logo{width:138px;height:138px;border:6px solid #079bff;border-radius:34px;display:grid;place-items:center;margin:0 auto 26px;font-size:78px;font-weight:800;color:#fff;text-shadow:0 0 12px #079bff;box-shadow:0 0 18px #008cff}
+.login-card h1{text-align:center;font-size:clamp(42px,10vw,76px);margin:20px 0 8px;letter-spacing:-2px}
+h1 span,.brand span{color:#078cff}
+.exclusive{display:flex;align-items:center;gap:12px;justify-content:center;color:#c5d2e8;font-size:clamp(13px,3.5vw,20px);margin:10px 0 52px;white-space:nowrap}
+.exclusive i,.secure i{height:2px;background:#078cff;flex:1}
+label{display:block;color:#12baff;font-weight:bold;font-size:19px;margin:26px 8px 10px}
+input{width:100%;height:78px;border:1.5px solid #078cff;border-radius:23px;background:#020b1b;color:white;padding:0 24px;font-size:21px;outline:none;box-shadow:inset 0 0 12px #001a3c}
+input::placeholder{color:#9ba8bb}
+.password-box{position:relative}
+.password-box input{padding-right:65px}
+.password-box button{position:absolute;right:12px;top:12px;height:54px;width:45px;border:0;background:none;color:#bdc9dc;font-size:25px}
+.enter-button{width:100%;height:76px;margin-top:36px;border:1px solid #26baff;border-radius:18px;background:linear-gradient(110deg,#06baff,#0754ed);color:white;font-size:21px;font-weight:bold;box-shadow:0 0 22px #007bff55}
+.secure{display:flex;align-items:center;gap:18px;justify-content:center;color:#12baff;margin-top:42px;font-size:17px}
+.dashboard-screen{padding:0 0 18px}
+header{position:relative;z-index:1;display:flex;align-items:center;gap:16px;padding:20px 5.5%;min-height:145px}
+.header-logo{width:80px;height:80px;border:4px solid #079bff;border-radius:20px;display:grid;place-items:center;font-size:43px;font-weight:bold;color:#19baff;box-shadow:0 0 15px #078cff}
+.brand{flex:1}
+.brand h2{font-size:36px;margin:0 0 8px}
+.brand small{font-size:15px;letter-spacing:1px;color:#8dcaff}
+#logout{display:flex;align-items:center;gap:8px;border:1px solid #2361a5;border-radius:16px;padding:12px;background:#0b1e3a;color:white;font-size:23px}
+#logout small{font-size:11px;font-weight:bold}
+main{position:relative;z-index:1;padding:0 5.5%}
+.blue-line{height:2px;background:linear-gradient(90deg,#078cff,#00caff);margin-bottom:35px}
+.eyebrow{color:#079fff;font-weight:bold;letter-spacing:1px;margin-bottom:18px}
+main h1{font-size:clamp(38px,8vw,54px);line-height:1.08;margin:0 0 14px;letter-spacing:-1px}
+.intro{font-size:19px;line-height:1.5;color:#c6cfdd;margin:0 0 28px}
+.section-title{font-size:19px;font-weight:500;letter-spacing:2px;border-left:8px solid #087dff;padding-left:16px;margin:24px 0 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{min-height:110px;border:1px solid #1266b6;border-radius:23px;background:linear-gradient(135deg,#102a4a,#061329);display:grid;grid-template-columns:60px 1fr;grid-template-rows:1fr 1fr;align-items:center;padding:12px 18px;box-shadow:inset 0 0 16px #087dff18}
+.stat b{grid-row:1/3;width:58px;height:58px;border:2px solid #078cff;border-radius:50%;display:grid;place-items:center;color:#13baff;font-size:35px}
+.stat strong{font-size:26px;padding-left:12px}
+.stat small{font-size:15px;color:#d1d9e8;padding-left:12px}
+nav{display:grid;gap:9px}
+.menu-item{display:flex;align-items:center;gap:16px;width:100%;min-height:69px;padding:10px 17px;text-align:left;border:1px solid #1266b6;border-radius:18px;background:linear-gradient(100deg,#102744,#061329);color:#fff}
+.menu-item b{width:50px;text-align:center;color:#08aaff;font-size:36px}
+.menu-item span{flex:1;display:grid;gap:3px}
+.menu-item strong{font-size:18px}
+.menu-item small{font-size:15px;color:#c5d0e2}
+.menu-item i{font-size:42px;font-style:normal;color:#078cff}
+footer{position:relative;z-index:1;margin-top:16px;padding:14px 5%;border-top:1px solid #123d70;border-bottom:1px solid #123d70;text-align:center;background:#020b1b}
+footer strong{display:block;color:#078cff;font-size:17px}
+footer small{display:block;color:#c6cfdd;margin-top:7px;font-size:14px}
+.hidden{display:none!important}
+@media(max-width:380px){header{gap:9px;padding:16px 4%}.header-logo{width:60px;height:60px;font-size:32px}.brand h2{font-size:27px}.brand small{font-size:10px}#logout{padding:9px;font-size:18px}main{padding:0 4%}.stat{padding:9px;grid-template-columns:48px 1fr}.stat b{width:45px;height:45px;font-size:27px}.stat small{font-size:13px}.menu-item{gap:8px;padding:8px}.menu-item b{width:40px;font-size:29px}.menu-item strong{font-size:16px}.menu-item small{font-size:13px}}
+
+/* LOGIN LF ADM - VISUAL APROVADO */
+.login-screen{
+ min-height:100svh;
+ padding:18px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.login-card{
+ width:100%;
+ max-width:800px;
+ padding:28px 6%;
+ border:2px solid #078cff;
+ border-radius:38px;
+ background:linear-gradient(145deg,#061a37,#020817);
+ box-shadow:0 0 22px #078cff88,inset 0 0 25px #078cff20;
+}
+.logo{
+ width:112px;
+ height:112px;
+ margin:0 auto 12px;
+ border:5px solid #079bff;
+ border-radius:30px;
+ font-size:66px;
+}
+.login-card h1{
+ font-size:clamp(46px,11vw,72px);
+ margin:8px 0;
+}
+.exclusive{
+ margin:8px 0 28px;
+ gap:10px;
+}
+label{margin:18px 8px 9px;font-size:19px}
+input{height:66px;border-radius:21px;font-size:20px}
+.enter-button{height:70px;margin-top:28px;border-radius:20px}
+.secure{margin-top:28px}
+@media(max-height:800px){
+ .login-card{padding:16px 6%}
+ .logo{width:82px;height:82px;font-size:48px;margin-bottom:5px}
+ .login-card h1{font-size:43px;margin:4px 0}
+ .exclusive{margin:5px 0 14px}
+ label{margin:11px 8px 5px}
+ input{height:53px}
+ .enter-button{height:57px;margin-top:17px}
+ .secure{margin-top:17px}
+}
+
+/* LF ADM - PAINEL COMPACTO */
+@media (max-width: 600px) {
+
+.dashboard-screen header {
+  min-height: 105px;
+  padding: 13px 5%;
+  gap: 10px;
+}
+
+.dashboard-screen .header-logo {
+  width: 62px;
+  height: 62px;
+  font-size: 34px;
+  border-width: 3px;
+  border-radius: 17px;
+}
+
+.dashboard-screen .brand h2 {
+  font-size: 27px;
+  margin-bottom: 4px;
+}
+
+.dashboard-screen .brand small {
+  font-size: 11px;
+}
+
+.dashboard-screen #logout {
+  padding: 9px;
+  font-size: 16px;
+  border-radius: 12px;
+  gap: 5px;
+}
+
+.dashboard-screen #logout small {
+  font-size: 9px;
+}
+
+.dashboard-screen main {
+  padding: 0 5%;
+}
+
+.dashboard-screen .blue-line {
+  margin-bottom: 23px;
+}
+
+.dashboard-screen .eyebrow {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.dashboard-screen main h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.dashboard-screen .intro {
+  font-size: 16px;
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+
+.dashboard-screen .section-title {
+  font-size: 16px;
+  padding-left: 11px;
+  border-left-width: 6px;
+  margin: 19px 0 10px;
+}
+
+.dashboard-screen .stats {
+  gap: 9px;
+}
+
+.dashboard-screen .stat {
+  min-height: 86px;
+  padding: 9px;
+  grid-template-columns: 48px 1fr;
+  border-radius: 17px;
+}
+
+.dashboard-screen .stat b {
+  width: 46px;
+  height: 46px;
+  font-size: 27px;
+}
+
+.dashboard-screen .stat strong {
+  font-size: 20px;
+  padding-left: 7px;
+}
+
+.dashboard-screen .stat small {
+  font-size: 12px;
+  padding-left: 7px;
+}
+
+.dashboard-screen nav {
+  gap: 8px;
+}
+
+.dashboard-screen .menu-item {
+  min-height: 62px;
+  padding: 8px 12px;
+  gap: 10px;
+  border-radius: 15px;
+}
+
+.dashboard-screen .menu-item b {
+  width: 40px;
+  font-size: 29px;
+}
+
+.dashboard-screen .menu-item strong {
+  font-size: 16px;
+}
+
+.dashboard-screen .menu-item small {
+  font-size: 13px;
+}
+
+.dashboard-screen .menu-item i {
+  font-size: 30px;
+}
+
+.dashboard-screen footer {
+  margin-top: 13px;
+  padding: 12px 5%;
+}
+
+.dashboard-screen footer strong {
+  font-size: 15px;
+}
+
+.dashboard-screen footer small {
+  font-size: 12px;
+}
+
+}
+
+/* LF ADM - TELA DE ORCAMENTOS */
+.voltar-button,.atualizar-button{
+  border:1px solid #078cff;
+  border-radius:13px;
+  padding:12px 15px;
+  background:linear-gradient(110deg,#0754ed,#06aaff);
+  color:white;
+  font-weight:bold;
+}
+.orcamento-resumo{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:20px;
+  margin:18px 0;
+  border:1px solid #1266b6;
+  border-radius:20px;
+  background:linear-gradient(135deg,#102a4a,#061329);
+}
+.orcamento-resumo strong{
+  color:#13baff;
+  font-size:36px;
+}
+.orcamento-resumo span{
+  color:#d1d9e8;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.atualizar-button{
+  width:100%;
+  min-height:48px;
+  margin-bottom:15px;
+}
+.mensagem-orcamentos{
+  color:#c6cfdd;
+  line-height:1.5;
+}
+.orcamento-card{
+  margin:12px 0;
+  overflow:hidden;
+  border:1px solid #1266b6;
+  border-radius:18px;
+  background:linear-gradient(135deg,#102744,#061329);
+}
+.orcamento-cabecalho{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:6px 10px;
+  width:100%;
+  padding:17px;
+  border:0;
+  background:transparent;
+  color:white;
+  text-align:left;
+}
+.orcamento-cabecalho strong{
+  font-size:17px;
+}
+.orcamento-cabecalho span:nth-child(2){
+  color:#b9cbe2;
+  font-size:14px;
+}
+.orcamento-cabecalho span:last-child{
+  grid-column:2;
+  grid-row:1/3;
+  align-self:center;
+  color:#13baff;
+  font-size:26px;
+}
+.orcamento-detalhes{
+  padding:0 16px 16px;
+  border-top:1px solid #174574;
+}
+.orcamento-campo{
+  display:grid;
+  gap:5px;
+  padding:11px 0;
+  border-bottom:1px solid #173553;
+}
+.orcamento-campo strong{
+  color:#13baff;
+  font-size:13px;
+}
+.orcamento-campo span{
+  color:#f5f8ff;
+  overflow-wrap:anywhere;
+}
+.orcamento-numero{
+  display:block;
+  margin-top:12px;
+  color:#8dcaff;
+}
+
+
+/* LF ADM - FUNDO ANALITICO PREMIUM */
+.dashboard-screen{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(0,105,255,.20),transparent 38%),
+    radial-gradient(ellipse at 88% 78%,rgba(0,195,255,.12),transparent 42%),
+    linear-gradient(145deg,#01040b 0%,#020817 52%,#030b19 100%);
+}
+.dashboard-screen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:auto;
+  height:auto;
+  top:0;
+  right:0;
+  transform:none;
+  pointer-events:none;
+  opacity:.42;
+  background-image:
+    linear-gradient(rgba(16,112,210,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(16,112,210,.12) 1px,transparent 1px),
+    linear-gradient(165deg,transparent 0 47%,transparent 48%,rgba(0,150,255,.75) 48.2%,transparent 48.6%,transparent 49%),
+    linear-gradient(12deg,transparent 0 67%,transparent 68%,rgba(0,205,255,.65) 68.2%,transparent 68.6%,transparent 69%);
+  background-size:42px 42px,42px 42px,100% 100%,100% 100%;
+  animation:lf-grid-flow 24s linear infinite;
+}
+.dashboard-screen::after{
+  content:"";
+  position:absolute;
+  inset:-30% -10%;
+  z-index:0;
+  width:auto;
+  height:auto;
+  top:0;
+  right:0;
+  transform:none;
+  pointer-events:none;
+  opacity:.32;
+  background:
+    radial-gradient(circle at 18% 24%,rgba(0,170,255,.9) 0 1px,transparent 3px),
+    radial-gradient(circle at 72% 38%,rgba(0,220,255,.8) 0 1px,transparent 3px),
+    radial-gradient(circle at 46% 78%,rgba(0,130,255,.8) 0 1px,transparent 3px),
+    linear-gradient(115deg,transparent 44%,rgba(0,160,255,.08) 49%,rgba(0,200,255,.20) 50%,rgba(0,160,255,.08) 51%,transparent 56%);
+  background-size:100% 100%,100% 100%,100% 100%,220% 220%;
+  animation:lf-scan 12s ease-in-out infinite alternate;
+}
+@keyframes lf-grid-flow{
+  from{background-position:0 0,0 0,0 0,0 0}
+  to{background-position:84px 42px,-84px -42px,0 0,0 0}
+}
+@keyframes lf-scan{
+  from{transform:translate3d(-2%,-1%,0);background-position:0 0,0 0,0 0,0 0}
+  to{transform:translate3d(2%,1%,0);background-position:0 0,0 0,0 0,100% 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .dashboard-screen::before,
+  .dashboard-screen::after{animation:none}
+}
+
+
+
+/* LF ADM - GRAFICO DE INDICADORES */
+.lf-chart{
+  position:relative;
+  overflow:hidden;
+  margin:22px 0 28px;
+  padding:20px;
+  border:1px solid rgba(0,145,255,.48);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(10,35,65,.96),rgba(3,13,30,.97));
+  box-shadow:0 12px 35px rgba(0,0,0,.24),inset 0 0 24px rgba(0,125,255,.07);
+}
+.lf-chart:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#087bff,#00d5ff,transparent);
+  opacity:.9;
+}
+.lf-chart-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:24px;
+}
+.lf-chart-kicker{
+  color:#35baff;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+.lf-chart-heading h3{
+  margin:6px 0 0;
+  color:#f1f7ff;
+  font-size:19px;
+}
+.lf-chart-live{
+  color:#54e6c1;
+  font-size:9px;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+.lf-chart-live:first-letter{
+  color:#54e6c1;
+}
+.lf-chart-list{
+  display:grid;
+  gap:20px;
+}
+.lf-chart-info{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+  color:#dceaff;
+  font-size:13px;
+}
+.lf-chart-info strong{
+  color:#fff;
+  font-size:15px;
+}
+.lf-chart-track{
+  height:11px;
+  overflow:hidden;
+  border-radius:20px;
+  background:rgba(0,5,18,.75);
+  box-shadow:inset 0 1px 4px #000;
+}
+.lf-chart-fill{
+  height:100%;
+  width:0%;
+  border-radius:20px;
+  transition:width 1.2s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 12px currentColor;
+}
+.lf-chart-fill.blue{
+  color:#078bff;
+  background:linear-gradient(90deg,#0753c7,#16a5ff);
+}
+.lf-chart-fill.cyan{
+  color:#00d5ff;
+  background:linear-gradient(90deg,#0089c9,#00e1ff);
+}
+.lf-chart-fill.violet{
+  color:#687dff;
+  background:linear-gradient(90deg,#4056d8,#8b9cff);
+}
+.lf-chart-footer{
+  margin-top:22px;
+  padding-top:13px;
+  border-top:1px solid rgba(100,170,255,.15);
+  color:#91a9c8;
+  font-size:11px;
+}
+@media(prefers-reduced-motion:reduce){
+  .lf-chart-fill{transition:none}
+}
+
+
+/* GRÁFICOS PROFISSIONAIS LF ADM */
+.lf-visual-charts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:26px 0 18px;
+}
+.lf-visual-card{
+  min-width:0;
+  padding:18px;
+  border:1px solid rgba(0,145,255,.35);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(12,38,70,.88),rgba(3,13,30,.96));
+  box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.04);
+}
+.lf-visual-card h4{
+  margin:0 0 18px;
+  color:#dceeff;
+  font-size:15px;
+  font-weight:600;
+}
+.lf-canvas-wrap{
+  position:relative;
+  width:100%;
+  height:220px;
+}
+.lf-canvas-wrap canvas{
+  max-width:100%;
+}
+@media(max-width:600px){
+  .lf-visual-charts{grid-template-columns:1fr}
+  .lf-canvas-wrap{height:230px}
+}

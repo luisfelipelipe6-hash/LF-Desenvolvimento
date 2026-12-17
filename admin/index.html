@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020817">
+<title>LF ADM | Painel Administrativo</title>
+<link rel="stylesheet" href="css/style.css?v=20261216visao3">
+</head>
+<body>
+
+<section id="login" class="screen login-screen">
+  <div class="login-card">
+    <div class="logo">LF</div>
+    <h1>LF <span>ADM</span></h1>
+    <div class="exclusive"><i></i>Acesso exclusivo do administrador<i></i></div>
+
+    <form id="loginForm">
+      <label>✉️ &nbsp; E-mail</label>
+      <input id="email" type="email" placeholder="Seu e-mail" required>
+
+      <label>🔒 &nbsp; Senha</label>
+      <div class="password-box">
+        <input id="password" type="password" placeholder="Sua senha" required>
+        <button type="button" id="togglePassword">◉</button>
+      </div>
+
+      <button class="enter-button" type="submit">⇥ &nbsp; ENTRAR NO PAINEL</button>
+    </form>
+
+    <div class="secure"><i></i> 🛡 Sistema seguro <i></i></div>
+  </div>
+</section>
+
+<section id="dashboard" class="screen dashboard-screen hidden">
+  <header>
+    <div class="header-logo">LF</div>
+    <div class="brand">
+      <h2>LF <span>ADM</span></h2>
+      <small>PAINEL ADMINISTRATIVO</small>
+    </div>
+    <button id="logout">⇥<small>SAIR DA<br>CONTA</small></button>
+  </header>
+
+  <main>
+    <div class="blue-line"></div>
+    <div class="eyebrow">● &nbsp;PAINEL ADMINISTRATIVO</div>
+
+    <h1>Bem-vindo ao<br><span>seu painel.</span></h1>
+    <p class="intro">Gerencie sua empresa LF Desenvolvimento em um só lugar.</p>
+
+    <h3 class="section-title">VISÃO GERAL</h3>
+    <div class="stats">
+      <div class="stat"><b>★</b><strong>--</strong><small>Avaliações</small></div>
+      <div class="stat"><b>✉</b><strong>--</strong><small>Orçamentos</small></div>
+      <div class="stat"><b>◇</b><strong>--</strong><small>Serviços</small></div>
+      <div class="stat"><b>♟</b><strong>--</strong><small>Visitantes</small></div>
+    </div>
+
+    <section class="lf-chart">
+      <div class="lf-chart-heading">
+        <div>
+          <span class="lf-chart-kicker">ANÁLISE DO SISTEMA</span>
+          <h3>Registros por categoria</h3>
+        </div>
+        <span class="lf-chart-live">● AO VIVO</span>
+      </div>
+      <div class="lf-visual-charts">
+        <div class="lf-visual-card lf-evolution-card">
+          <div class="lf-visual-title">
+            <span class="lf-chart-icon">▥</span>
+            <h4>Evolução dos Registros</h4>
+          </div>
+          <div class="lf-canvas-wrap">
+            <canvas id="lfLineChart"></canvas>
+          </div>
+          <small class="lf-chart-period">Últimos 30 dias</small>
+        </div>
+
+        <div class="lf-visual-card lf-distribution-card">
+          <div class="lf-visual-title">
+            <span class="lf-chart-icon">◔</span>
+            <h4>Distribuição por Categoria</h4>
+          </div>
+          <div class="lf-canvas-wrap">
+            <canvas id="lfDonutChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="lf-chart-footer">Dados atualizados diretamente pelo Firebase</div>
+    </section>
+
+    <h3 class="section-title">GERENCIAMENTO</h3>
+    <nav>
+      <button class="menu-item"><b>★</b><span><strong>Avaliações</strong><small>Gerenciar comentários</small></span><i>›</i></button>
+      <button id="abrirOrcamentos" class="menu-item"><b>✉</b><span><strong>Orçamentos</strong><small>Solicitações de clientes</small></span><i>›</i></button>
+      <button class="menu-item"><b>◇</b><span><strong>Serviços</strong><small>Gerenciar seus serviços</small></span><i>›</i></button>
+      <button class="menu-item"><b>▦</b><span><strong>Conteúdos do site</strong><small>Textos e imagens</small></span><i>›</i></button>
+    </nav>
+  </main>
+
+  <footer><strong>LF DESENVOLVIMENTO © 2026</strong><small>Seu negócio. Seu controle.</small></footer>
+</section>
+
+
+<section id="telaOrcamentos" class="screen dashboard-screen hidden">
+  <header>
+    <div class="header-logo">LF</div>
+    <div class="brand">
+      <h2>LF <span>ADM</span></h2>
+      <small>GERENCIAMENTO DE ORÇAMENTOS</small>
+    </div>
+    <button id="voltarPainel" class="voltar-button">VOLTAR</button>
+  </header>
+  <main>
+    <div class="blue-line"></div>
+    <div class="eyebrow">● SOLICITAÇÕES DE CLIENTES</div>
+    <h1>Orçamentos</h1>
+    <p class="intro">Consulte os pedidos recebidos pelo seu site.</p>
+    <div class="orcamento-resumo">
+      <strong id="totalOrcamentos">0</strong>
+      <span>ORÇAMENTOS RECEBIDOS</span>
+    </div>
+    <button id="atualizarOrcamentos" class="atualizar-button">ATUALIZAR LISTA</button>
+    <p id="mensagemOrcamentos" class="mensagem-orcamentos">Carregando...</p>
+    <div id="listaOrcamentos"></div>
+  </main>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/chart.umd.min.js?v=20261216"></script>
+<script src="js/app.js?v=20261216visao3"></script>
+</body>
+</html>

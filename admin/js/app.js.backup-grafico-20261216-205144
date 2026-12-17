@@ -1,0 +1,217 @@
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const telaOrcamentos = document.getElementById("telaOrcamentos");
+
+const ADMIN_EMAIL = "luisfelipelipe6@gmail.com";
+
+document.getElementById("togglePassword").addEventListener("click", () => {
+  const field = document.getElementById("password");
+  field.type = field.type === "password" ? "text" : "password";
+});
+
+function mostrarLogin() {
+  dashboard.classList.add("hidden");
+  telaOrcamentos.classList.add("hidden");
+  login.classList.remove("hidden");
+}
+
+function mostrarPainel() {
+  login.classList.add("hidden");
+  telaOrcamentos.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+}
+
+function mostrarTelaOrcamentos() {
+  dashboard.classList.add("hidden");
+  login.classList.add("hidden");
+  telaOrcamentos.classList.remove("hidden");
+  carregarOrcamentos();
+}
+
+document.getElementById("abrirOrcamentos").addEventListener("click", mostrarTelaOrcamentos);
+document.getElementById("voltarPainel").addEventListener("click", mostrarPainel);
+document.getElementById("atualizarOrcamentos").addEventListener("click", carregarOrcamentos);
+
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const senha = document.getElementById("password").value;
+  const botao = loginForm.querySelector(".enter-button");
+
+  if (email !== ADMIN_EMAIL) {
+    alert("Acesso permitido somente ao administrador.");
+    return;
+  }
+
+  botao.disabled = true;
+  botao.textContent = "ENTRANDO...";
+
+  try {
+    await window.auth.signInWithEmailAndPassword(email, senha);
+  } catch (error) {
+    console.error(error);
+    alert(
+      error.code === "auth/invalid-credential"
+        ? "E-mail ou senha incorretos."
+        : "Não foi possível entrar. Verifique sua conexão e tente novamente."
+    );
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "ENTRAR NO PAINEL";
+  }
+});
+
+document.getElementById("logout").addEventListener("click", async () => {
+  await window.auth.signOut();
+});
+
+function criarCampo(rotulo, valor) {
+  const linha = document.createElement("div");
+  linha.className = "orcamento-campo";
+
+  const nome = document.createElement("strong");
+  nome.textContent = rotulo;
+
+  const texto = document.createElement("span");
+  texto.textContent = valor === undefined || valor === null || valor === ""
+    ? "Não informado"
+    : String(valor);
+
+  linha.append(nome, texto);
+  return linha;
+}
+
+function formatarData(valor) {
+  if (!valor) return "Data não informada";
+
+  try {
+    const data = typeof valor.toDate === "function"
+      ? valor.toDate()
+      : new Date(valor);
+
+    return isNaN(data.getTime())
+      ? "Data não informada"
+      : data.toLocaleString("pt-BR");
+  } catch {
+    return "Data não informada";
+  }
+}
+
+async function carregarOrcamentos() {
+  const lista = document.getElementById("listaOrcamentos");
+  const mensagem = document.getElementById("mensagemOrcamentos");
+  const total = document.getElementById("totalOrcamentos");
+
+  lista.replaceChildren();
+  mensagem.textContent = "Carregando orçamentos...";
+  total.textContent = "…";
+
+  try {
+    const resultado = await window.db.collection("orcamentos").get();
+
+    const documentos = resultado.docs.sort((a, b) => {
+      const da = a.data().data;
+      const db = b.data().data;
+      const ta = da && da.toMillis ? da.toMillis() : 0;
+      const tb = db && db.toMillis ? db.toMillis() : 0;
+      return tb - ta;
+    });
+
+    total.textContent = documentos.length;
+    const indicador = document.querySelector(".stat:nth-child(2) strong");
+    if (indicador) indicador.textContent = documentos.length;
+
+    if (documentos.length === 0) {
+      mensagem.textContent = "Nenhum orçamento recebido até agora.";
+      return;
+    }
+
+    mensagem.textContent = "Toque em um orçamento para consultar os detalhes.";
+
+    documentos.forEach((documento, indice) => {
+      const dados = documento.data();
+      const extras = dados.dados || {};
+
+      const cartao = document.createElement("article");
+      cartao.className = "orcamento-card";
+
+      const cabecalho = document.createElement("button");
+      cabecalho.type = "button";
+      cabecalho.className = "orcamento-cabecalho";
+
+      const titulo = document.createElement("strong");
+      titulo.textContent = dados.nome || extras.nome || "Cliente sem nome";
+
+      const resumo = document.createElement("span");
+      resumo.textContent = dados.servico || extras.servicoDesejado || "Serviço não informado";
+
+      const seta = document.createElement("span");
+      seta.textContent = "＋";
+
+      cabecalho.append(titulo, resumo, seta);
+
+      const detalhes = document.createElement("div");
+      detalhes.className = "orcamento-detalhes hidden";
+
+      detalhes.append(
+        criarCampo("Nome", dados.nome || extras.nome),
+        criarCampo("Telefone", dados.telefone || extras.telefone),
+        criarCampo("E-mail", dados.email || extras.email),
+        criarCampo("Serviço", dados.servico || extras.servicoDesejado),
+        criarCampo("Investimento", extras.investimento),
+        criarCampo("Prazo", extras.prazo),
+        criarCampo("Data do pedido", formatarData(dados.data)),
+        criarCampo("Status", dados.status)
+      );
+
+      const numero = document.createElement("small");
+      numero.className = "orcamento-numero";
+      numero.textContent = "Solicitação " + (indice + 1);
+
+      detalhes.append(numero);
+
+      cabecalho.addEventListener("click", () => {
+        detalhes.classList.toggle("hidden");
+        seta.textContent = detalhes.classList.contains("hidden") ? "＋" : "−";
+      });
+
+      cartao.append(cabecalho, detalhes);
+      lista.append(cartao);
+    });
+  } catch (error) {
+    console.error("Erro ao carregar orçamentos:", error);
+    total.textContent = "!";
+    mensagem.textContent = "Não foi possível carregar. Confira sua conexão e as regras do Firestore.";
+  }
+}
+
+
+async function atualizarIndicadores() {
+  const colecoes = ["avaliacoes", "orcamentos", "servicos", "visitantes"];
+  const indicadores = document.querySelectorAll(".stat strong");
+
+  const resultados = await Promise.allSettled(
+    colecoes.map(nome => window.db.collection(nome).get())
+  );
+
+  resultados.forEach((resultado, indice) => {
+    if (indicadores[indice] && resultado.status === "fulfilled") {
+      indicadores[indice].textContent = resultado.value.size;
+    } else if (indicadores[indice]) {
+      indicadores[indice].textContent = "—";
+      console.warn("Não foi possível contar " + colecoes[indice], resultado.reason);
+    }
+  });
+}
+
+window.auth.onAuthStateChanged(user => {
+  if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL) {
+    mostrarPainel();
+    atualizarIndicadores();
+  } else {
+    if (user) window.auth.signOut();
+    mostrarLogin();
+  }
+});
