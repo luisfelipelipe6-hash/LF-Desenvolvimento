@@ -723,7 +723,7 @@
     pairs.forEach(([source,target]) => {
       const a = root.querySelector("#"+source);
       const b = root.querySelector("#"+target);
-      if (a && b) b.textContent = a.textContent.trim();
+      if (a && b) { const valor = a.textContent.trim(); if (b.textContent !== valor) b.textContent = valor; }
     });
   };
   new MutationObserver(decorar).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
