@@ -280,6 +280,50 @@
       }
     }
 
+
+    /* LF ADM PREMIUM */
+    #lf-admin {background:radial-gradient(ellipse at 50% 0%,#0b2850 0%,#020b1c 48%,#010611 100%);}
+    #lf-admin .adm-wrap {max-width:760px;margin:18px auto 36px;}
+    #lf-admin #adm-dashboard {padding:clamp(12px,3vw,28px);}
+    #lf-admin .lf-premium-header {text-align:center;padding:12px 8px 20px;}
+    #lf-admin .lf-premium-brand {display:flex;align-items:center;justify-content:center;gap:12px;}
+    #lf-admin .lf-premium-logo {font-size:36px;font-weight:900;color:#fff;text-shadow:0 0 18px #078cff;}
+    #lf-admin .lf-premium-logo span {color:#078cff;}
+    #lf-admin .lf-premium-brand h1 {font-size:27px;margin:0;color:#fff;letter-spacing:2px;}
+    #lf-admin .lf-premium-brand small {font-size:9px;letter-spacing:3px;color:#8dbce9;}
+    #lf-admin .lf-premium-line {height:1px;max-width:340px;margin:20px auto;background:linear-gradient(90deg,transparent,#087bff,transparent);}
+    #lf-admin .lf-premium-subtitle {font-size:10px;letter-spacing:3px;color:#75a9dc;}
+    #lf-admin .lf-premium-user {display:flex;align-items:center;gap:14px;padding:17px;border:1px solid #17589a;border-radius:17px;background:linear-gradient(120deg,#0b2443,#06152b);box-shadow:0 8px 25px #0005;}
+    #lf-admin .lf-premium-avatar {width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#0b3970;color:#70caff;font-size:25px;}
+    #lf-admin .lf-premium-user-info {display:flex;flex-direction:column;gap:4px;min-width:0;}
+    #lf-admin .lf-premium-user-info strong {font-size:12px;letter-spacing:1px;color:#fff;}
+    #lf-admin .lf-premium-user-info span {font-size:12px;overflow-wrap:anywhere;}
+    #lf-admin .lf-premium-user-info small {font-size:9px;letter-spacing:1px;color:#62e6a4;}
+    #lf-admin .lf-premium-user-info i {display:inline-block;width:7px;height:7px;border-radius:50%;background:#36df91;box-shadow:0 0 9px #36df91;}
+    #lf-admin .lf-premium-actions {display:flex;gap:10px;margin:13px 0 28px;}
+    #lf-admin .lf-premium-actions button {flex:1;margin:0;border-radius:11px;font-size:12px;}
+    #lf-admin .lf-premium-section-title {font-size:12px!important;letter-spacing:2px;color:#8fcaff!important;margin:24px 0 13px!important;}
+    #lf-admin .adm-tabs {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 25px;padding:0;border:0;}
+    #lf-admin .adm-tabs button {position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:6px;min-height:112px;padding:15px;border-radius:15px;background:linear-gradient(145deg,#0c2b50,#06152b);border:1px solid #17589a;box-shadow:0 7px 20px #0004;}
+    #lf-admin .adm-tabs button span {font-size:23px;color:#42baff;}
+    #lf-admin .adm-tabs button strong {font-size:14px;color:#fff;}
+    #lf-admin .adm-tabs button small {font-size:10px;font-weight:400;color:#91aac7;}
+    #lf-admin .adm-tabs button b {position:absolute;right:14px;top:42%;font-size:24px;color:#42baff;}
+    #lf-admin .adm-tabs button:hover {border-color:#00bfff;background:linear-gradient(145deg,#123d6c,#071a33);box-shadow:0 0 18px #087bff30;}
+    #lf-admin .lf-premium-summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    #lf-admin .lf-premium-summary div {display:flex;flex-direction:column;gap:6px;padding:15px;border:1px solid #174d82;border-radius:13px;background:linear-gradient(145deg,#0b2443,#061329);}
+    #lf-admin .lf-premium-summary span {font-size:19px;color:#42baff;}
+    #lf-admin .lf-premium-summary strong {font-size:25px;color:#fff;}
+    #lf-admin .lf-premium-summary small {font-size:9px;letter-spacing:1px;color:#91aac7;}
+    #lf-admin .lf-premium-footer {text-align:center;margin:28px 0 8px;color:#fff;font-size:17px;font-weight:900;letter-spacing:2px;}
+    #lf-admin .lf-premium-footer span {color:#168fff;}
+    #lf-admin .lf-premium-footer small {display:block;margin-top:7px;font-size:8px;font-weight:500;letter-spacing:2px;color:#7898bd;}
+    @media(max-width:380px) {
+      #lf-admin .adm-tabs button {min-height:105px;padding:12px;}
+      #lf-admin .adm-tabs button strong {font-size:12px;}
+      #lf-admin .lf-premium-actions button {font-size:10px;padding:10px 6px;}
+    }
+
   `;
   document.head.appendChild(estilo);
 
@@ -310,17 +354,42 @@
         <p id="adm-erro" role="alert"></p>
       </div>
       <div id="adm-dashboard" hidden>
-        <h1>PAINEL ADMINISTRATIVO</h1>
-        <p id="adm-identidade" class="adm-muted"></p>
-        <button id="adm-sair" class="adm-danger">SAIR</button>
-        <button id="adm-fechar-painel">FECHAR PAINEL</button>
-        <div class="adm-tabs">
-          <button data-aba="orcamentos">Orçamentos</button>
-          <button data-aba="avaliacoes">Avaliações</button>
-          <button data-aba="servicos">Serviços</button>
-          <button data-aba="conteudos">Conteúdos</button>
-          <button data-aba="visitantes">Visitantes</button>
+        <header class="lf-premium-header">
+          <div class="lf-premium-brand">
+            <div class="lf-premium-logo">LF<span>.</span></div>
+            <div><h1>LF ADM</h1><small>PAINEL DE CONTROLE</small></div>
+          </div>
+          <div class="lf-premium-line"></div>
+          <p class="lf-premium-subtitle">GERENCIE SEU NEGÓCIO DIGITAL</p>
+        </header>
+        <section class="lf-premium-user">
+          <div class="lf-premium-avatar">♙</div>
+          <div class="lf-premium-user-info">
+            <strong>ADMINISTRADOR</strong>
+            <span id="adm-identidade" class="adm-muted"></span>
+            <small><i></i> CONECTADO AO SISTEMA</small>
+          </div>
+        </section>
+        <div class="lf-premium-actions">
+          <button id="adm-sair" class="adm-danger">↪ Sair</button>
+          <button id="adm-fechar-painel">× Fechar painel</button>
         </div>
+        <h2 class="lf-premium-section-title">GERENCIAMENTO</h2>
+        <div class="adm-tabs">
+          <button data-aba="orcamentos"><span>▣</span><strong>Orçamentos</strong><small>Solicitações recebidas</small><b>›</b></button>
+          <button data-aba="avaliacoes"><span>☆</span><strong>Avaliações</strong><small>Opiniões dos clientes</small><b>›</b></button>
+          <button data-aba="servicos"><span>⚙</span><strong>Serviços</strong><small>Gerenciar serviços</small><b>›</b></button>
+          <button data-aba="conteudos"><span>▤</span><strong>Conteúdos</strong><small>Editar conteúdo do site</small><b>›</b></button>
+          <button data-aba="visitantes"><span>♧</span><strong>Visitantes</strong><small>Acessos ao seu site</small><b>›</b></button>
+        </div>
+        <h2 class="lf-premium-section-title">RESUMO DO PAINEL</h2>
+        <section class="lf-premium-summary">
+          <div><span>▣</span><strong id="lf-resumo-orcamentos">—</strong><small>ORÇAMENTOS</small></div>
+          <div><span>☆</span><strong id="lf-resumo-avaliacoes">—</strong><small>AVALIAÇÕES</small></div>
+          <div><span>⚙</span><strong id="lf-resumo-servicos">—</strong><small>SERVIÇOS</small></div>
+          <div><span>♧</span><strong id="lf-resumo-visitantes">—</strong><small>VISITANTES</small></div>
+        </section>
+        <div class="lf-premium-footer">LF <span>DESENVOLVIMENTO</span><small>TECNOLOGIA • CRIATIVIDADE • INOVAÇÃO</small></div>
         <div id="adm-conteudo" class="adm-sec">Selecione uma área.</div>
       </div>
     </div>`;
@@ -457,10 +526,26 @@
     if (autorizado) {
       $("adm-identidade").textContent = "Conectado como " + user.email;
       persistencia.then(() => carregarAba("orcamentos"));
+      atualizarResumo();
     }
   });
 
   $("adm-sair").addEventListener("click", () => auth.signOut());
+
+
+  async function atualizarResumo() {
+    const colecoes = ["orcamentos", "avaliacoes", "servicos", "visitantes"];
+    const ids = ["lf-resumo-orcamentos", "lf-resumo-avaliacoes", "lf-resumo-servicos", "lf-resumo-visitantes"];
+    const resultados = await Promise.allSettled(
+      colecoes.map(nome => db.collection(nome).get())
+    );
+    resultados.forEach((resultado, i) => {
+      const elemento = $(ids[i]);
+      if (elemento && resultado.status === "fulfilled") {
+        elemento.textContent = resultado.value.size;
+      }
+    });
+  }
 
   const nomes = {
     orcamentos: "Orçamentos recebidos",
