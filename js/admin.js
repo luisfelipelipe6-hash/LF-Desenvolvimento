@@ -390,7 +390,10 @@
           <div><span>♧</span><strong id="lf-resumo-visitantes">—</strong><small>VISITANTES</small></div>
         </section>
         <div class="lf-premium-footer">LF <span>DESENVOLVIMENTO</span><small>TECNOLOGIA • CRIATIVIDADE • INOVAÇÃO</small></div>
-        <div id="adm-conteudo" class="adm-sec">Selecione uma área.</div>
+        <div id="adm-modulo-topo" hidden>
+        <button type="button" id="adm-voltar">← Voltar ao painel</button>
+      </div>
+      <div id="adm-conteudo" class="adm-sec">Selecione uma área.</div>
       </div>
     </div>`;
 
@@ -449,6 +452,39 @@
   })();
 
   document.body.appendChild(painel);
+  const estiloTelas = document.createElement("style");
+  estiloTelas.id = "lf-adm-telas-independentes";
+  estiloTelas.textContent = `
+    #lf-admin #adm-dashboard.lf-modulo-aberto > :not(#adm-modulo-topo):not(#adm-conteudo) {
+      display: none !important;
+    }
+    #lf-admin #adm-dashboard.lf-modulo-aberto #adm-modulo-topo {
+      display: flex !important;
+      align-items: center;
+      margin: 0 0 18px;
+    }
+    #lf-admin #adm-dashboard.lf-modulo-aberto #adm-conteudo {
+      display: block !important;
+      width: 100%;
+      min-height: 65vh;
+      margin: 0;
+      padding: 18px;
+      box-sizing: border-box;
+      border-radius: 18px;
+      background: #07172d;
+      border: 1px solid #17589a;
+    }
+    #lf-admin #adm-modulo-topo button {
+      padding: 12px 18px;
+      border: 1px solid #087bff;
+      border-radius: 12px;
+      background: #0b2b50;
+      color: white;
+      font-weight: 700;
+    }
+  `;
+  document.head.appendChild(estiloTelas);
+
 
   const $ = id => document.getElementById(id);
 
@@ -556,7 +592,16 @@
   };
 
   document.querySelectorAll("[data-aba]").forEach(b => {
-    b.addEventListener("click", () => carregarAba(b.dataset.aba));
+    b.addEventListener("click", () => {
+      $("adm-dashboard").classList.add("lf-modulo-aberto");
+      $("adm-modulo-topo").hidden = false;
+      carregarAba(b.dataset.aba);
+    });
+  });
+
+  $("adm-voltar").addEventListener("click", () => {
+    $("adm-dashboard").classList.remove("lf-modulo-aberto");
+    $("adm-modulo-topo").hidden = true;
   });
 
   async function carregarAba(aba) {
