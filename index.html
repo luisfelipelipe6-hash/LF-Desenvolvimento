@@ -314,6 +314,8 @@
   }
   .quote-preview .btn{margin-top:24px;width:100%;font-size:17px;padding:17px 24px}
   .preview-note{color:var(--muted2);font-size:14px;text-align:center;margin-top:14px;font-weight:600}
+  .phone{white-space:nowrap}
+  .bubble strong{color:#fff;font-weight:800}
 
   /* ---------- FAQ ---------- */
   .faq{max-width:820px}
@@ -668,7 +670,7 @@
           <a class="btn btn-primary" id="quoteSend" href="https://wa.me/5517991828320" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#i-wa"/></svg> Enviar pelo WhatsApp
           </a>
-          <p class="preview-note">Abre direto na conversa da LF · (17) 99182-8320</p>
+          <p class="preview-note">Abre direto na conversa da LF · <span class="phone">(17) 99182-8320</span></p>
         </div>
       </div>
     </div>
@@ -709,7 +711,7 @@
       <div class="foot-links">
         <a href="#servicos">Serviços</a>
         <a href="#orcamento">Orçamento</a>
-        <a href="https://wa.me/5517991828320?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LF%20Desenvolvimento%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> (17) 99182-8320</a>
+        <a href="https://wa.me/5517991828320?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LF%20Desenvolvimento%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> <span class="phone">(17) 99182-8320</span></a>
       </div>
     </div>
     <div class="foot-base">
@@ -849,21 +851,27 @@
 
   function quoteMessage(){
     var list = SERVICES.filter(function(s){ return chosen[s.name]; }).map(function(s){ return s.name; });
-    var lines = ["Olá, LF Desenvolvimento! Vim pelo site e quero um orçamento."];
-    if (list.length) lines.push("\nTenho interesse em: " + list.join(", ") + ".");
     var nome = qNome.value.trim();
     var negocio = qNegocio.value.trim();
-    if (nome && negocio) lines.push("\nMeu nome é " + nome + " e meu negócio é " + negocio + ".");
-    else if (nome) lines.push("\nMeu nome é " + nome + ".");
-    else if (negocio) lines.push("\nMeu negócio é " + negocio + ".");
     var det = qDetalhes.value.trim();
-    if (det) lines.push("\nMinha ideia: " + det);
-    lines.push("\nPode me passar os detalhes? Obrigado!");
-    return lines.join("");
+    var lines = [
+      "Olá, LF Desenvolvimento! 👋💙",
+      "Vim pelo site e quero pedir um orçamento.",
+      ""
+    ];
+    if (list.length) lines.push("📋 *" + (list.length > 1 ? "Serviços" : "Serviço") + ":* " + list.join(", "));
+    else lines.push("📋 *Serviço:* Quero conhecer as opções");
+    if (nome) lines.push("👤 *Nome:* " + nome);
+    if (negocio) lines.push("🏪 *Negócio:* " + negocio);
+    if (det) lines.push("💡 *Minha ideia:* " + det);
+    lines.push("", "Podem me passar os detalhes e valores? Obrigado! 🙏");
+    return lines.join("\n");
   }
   function refreshQuote(){
     var msg = quoteMessage();
-    bubble.textContent = msg;
+    /* Prévia igual ao WhatsApp: *texto* vira negrito (a mensagem enviada mantém os asteriscos) */
+    var esc = msg.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    bubble.innerHTML = esc.replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>");
     send.href = waLink(msg);
   }
   Array.prototype.forEach.call(chipsBox.querySelectorAll(".chip"), function(chip){
@@ -883,7 +891,7 @@
     ["Preciso entender de tecnologia para pedir um site ou aplicativo?",
      "Não. Você conta a ideia com as suas palavras pelo WhatsApp e a gente cuida de toda a parte técnica. Antes da entrega, você recebe a prévia para aprovar."],
     ["Como peço um orçamento?",
-     "É só chamar no WhatsApp (17) 99182-8320 ou usar o montador de pedido aqui do site. Você conta o que precisa e a gente responde com os detalhes, sem compromisso."],
+     "É só chamar no WhatsApp <span class=\"phone\">(17) 99182-8320</span> ou usar o montador de pedido aqui do site. Você conta o que precisa e a gente responde com os detalhes, sem compromisso."],
     ["Vocês fazem só sites?",
      "Não. Além de sites e aplicativos, criamos identidade visual, cartões de visita, banners e artes, currículos em PDF e QR Codes com links. Dá para pedir um serviço só ou combinar vários."],
     ["Consigo ver como vai ficar antes de finalizar?",
