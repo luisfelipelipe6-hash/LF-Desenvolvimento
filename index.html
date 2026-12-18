@@ -412,16 +412,16 @@
   /* ---------- Portfólio / exemplos ---------- */
   .pf-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
   .pf-card{
-    position:relative;display:block;border-radius:var(--radius);overflow:hidden;
-    border:1px solid var(--line);background:var(--panel);text-decoration:none;
+    position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),#050a15);text-decoration:none;
     grid-column:span 2;isolation:isolate;
     transition:border-color .3s,box-shadow .3s,transform .3s;
   }
   .pf-card:nth-child(-n+2){grid-column:span 3}
-  .pf-card img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .pf-card::before{
-    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg,transparent 42%,rgba(2,6,14,.55) 68%,rgba(2,6,14,.94));
+  /* Arte sempre inteira: proporção real 3:2, altura automática, sem corte nem zoom */
+  .pf-card img{
+    order:1;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;
+    background:#04070f;border-bottom:1px solid var(--line);
   }
   .pf-card::after{
     content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -433,21 +433,20 @@
     box-shadow:0 0 0 1px rgba(56,200,255,.55),0 22px 48px rgba(30,155,255,.38);
     outline:none;
   }
-  .pf-card:hover img,.pf-card:focus-visible img{transform:scale(1.06)}
   .pf-card:hover::after,.pf-card:focus-visible::after{transform:translateX(130%)}
   .pf-tag{
-    position:absolute;top:14px;left:14px;z-index:3;
+    order:2;align-self:flex-start;margin:18px 22px 0;
     display:inline-flex;align-items:center;gap:7px;
-    font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#dff4ff;
-    background:rgba(3,10,22,.72);border:1px solid var(--line-strong);border-radius:999px;
-    padding:7px 13px;backdrop-filter:blur(6px);
+    font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--neon2);
+    background:rgba(56,200,255,.08);border:1px solid var(--line-strong);border-radius:999px;
+    padding:7px 13px;
   }
   .pf-tag svg{width:16px;height:16px;color:var(--neon)}
-  .pf-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:20px 22px}
-  .pf-cap h3{font-size:clamp(19px,2.2vw,24px);font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-  .pf-cap p{color:#c6d9f2;font-size:15px;margin-top:5px;max-width:440px}
+  .pf-cap{order:3;display:flex;flex-direction:column;flex:1;padding:13px 22px 22px}
+  .pf-cap h3{font-size:clamp(19px,2.2vw,24px);font-weight:800}
+  .pf-cap p{color:var(--muted);font-size:15px;margin-top:5px;margin-bottom:14px;max-width:440px}
   .pf-cta{
-    display:inline-flex;align-items:center;gap:7px;margin-top:13px;
+    display:inline-flex;align-items:center;gap:7px;margin-top:auto;align-self:flex-start;
     font-weight:800;font-size:14.5px;color:#02101f;
     background:linear-gradient(135deg,var(--neon2),var(--blue));
     border-radius:999px;padding:9px 17px;min-height:40px;
@@ -511,11 +510,11 @@
     .pf-grid{grid-template-columns:1fr 1fr}
     .pf-card,.pf-card:nth-child(-n+2){grid-column:span 1}
     .pf-card:last-child{grid-column:1/-1}
-    .pf-card:last-child img{aspect-ratio:21/9}
   }
   @media (max-width:640px){
-    .pf-grid{grid-template-columns:1fr}
-    .pf-card:last-child img{aspect-ratio:3/2}
+    .pf-grid{grid-template-columns:1fr;gap:18px}
+    .pf-tag{margin:16px 18px 0}
+    .pf-cap{padding:12px 18px 20px}
     .scroll-cue{display:none}
   }
 
