@@ -352,7 +352,8 @@
   }
   .final h2{font-size:clamp(30px,5.4vw,52px);font-weight:800;margin:22px auto 16px;max-width:760px;position:relative}
   .final p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 36px;position:relative}
-  .final .btn{position:relative;font-size:18px;padding:18px 36px}
+  .final .btn{position:relative;font-size:18px;padding:18px 36px;flex-wrap:wrap;max-width:100%}
+  .final .btn .phone{white-space:nowrap}
   footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#02040a}
   .foot{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
   .foot-info{color:var(--muted);font-size:15px;font-weight:600}
@@ -441,6 +442,7 @@
     .float-wa,.float-insta{padding:15px;border-radius:50%}
     .float-wa svg,.float-insta svg{width:28px;height:28px}
     .final{padding:80px 0 84px}
+    .final .btn{font-size:16px;padding:16px 22px;gap:8px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -688,7 +690,7 @@
       <h2>Pronto para tirar a sua ideia do papel?</h2>
       <p>Chama a gente no WhatsApp, conta o que você imagina e receba o orçamento da sua criação.</p>
       <a class="btn btn-primary" href="https://wa.me/5517991828320?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LF%20Desenvolvimento%20e%20quero%20tirar%20minha%20ideia%20do%20papel!" target="_blank" rel="noopener">
-        <svg aria-hidden="true"><use href="#i-wa"/></svg> Nos chama lá · (17) 99182-8320
+        <svg aria-hidden="true"><use href="#i-wa"/></svg> <span>Nos chama lá</span> <span class="phone">(17) 99182-8320</span>
       </a>
     </div>
   </section>
