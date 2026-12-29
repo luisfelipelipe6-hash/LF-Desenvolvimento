@@ -24,11 +24,12 @@
       radial-gradient(600px 400px at -10% 100%, rgba(0,183,255,.16), transparent 60%),
       var(--bg);
     display:flex; justify-content:center; align-items:flex-start;
-    padding:18px 14px calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding:34px 14px calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   /* Fundo vivo atrás do cartão: barras, gráficos, Android e Apple se mexendo */
   .fundo{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none}
-  .grafico-linha{position:absolute; top:2%; left:0; width:100%; height:240px; opacity:.55}
+  .frente{position:fixed; inset:0; z-index:2; overflow:hidden; pointer-events:none}
+  .grafico-linha{position:absolute; top:0; left:0; width:100%; height:230px; opacity:.85}
   .grafico-linha .area{fill:rgba(0,150,255,.10)}
   .grafico-linha .linha-base{fill:none; stroke:rgba(56,214,255,.30); stroke-width:3}
   .grafico-linha .linha-viva{
@@ -38,8 +39,8 @@
   }
   @keyframes corre-linha{to{stroke-dashoffset:-44}}
   .barras{
-    position:absolute; left:0; right:0; bottom:0; height:190px;
-    display:flex; align-items:flex-end; gap:10px; padding:0 12px; opacity:.45;
+    position:absolute; left:0; right:0; bottom:0; height:300px;
+    display:flex; align-items:flex-end; gap:10px; padding:0 12px; opacity:.7;
   }
   .barras i{
     flex:1; height:100%; border-radius:8px 8px 0 0; transform-origin:bottom;
@@ -53,21 +54,21 @@
   .barras i:nth-child(5n){animation-duration:2.9s; animation-delay:-2s}
   @keyframes sobe-barra{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
   .rosca{
-    position:absolute; left:3vw; bottom:15vh; width:96px; height:96px; border-radius:50%;
+    position:absolute; left:-36px; bottom:9vh; width:104px; height:104px; border-radius:50%;
     background:conic-gradient(var(--neon2) 0 62%, rgba(0,119,255,.45) 62% 84%, rgba(215,227,242,.28) 84% 100%);
     -webkit-mask:radial-gradient(circle, transparent 56%, #000 57%);
             mask:radial-gradient(circle, transparent 56%, #000 57%);
-    opacity:.55; animation:gira-rosca 18s linear infinite;
+    opacity:.85; animation:gira-rosca 18s linear infinite;
     filter:drop-shadow(0 0 10px rgba(0,150,255,.5));
   }
   @keyframes gira-rosca{to{transform:rotate(360deg)}}
   .androide,.maca{position:absolute; filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
   .androide{
-    left:1.5vw; top:24vh; width:clamp(72px,11vw,118px);
+    left:-16px; top:32vh; width:clamp(84px,22vw,124px);
     animation:flutua 4.6s ease-in-out infinite alternate;
   }
   .maca{
-    right:1.5vw; top:13vh; width:clamp(62px,9.5vw,104px);
+    right:-12px; top:15vh; width:clamp(74px,19vw,110px);
     animation:flutua 5.4s ease-in-out -2s infinite alternate-reverse;
   }
   @keyframes flutua{
@@ -76,7 +77,7 @@
   }
   .palco{position:relative; z-index:1; width:100%; max-width:520px}
   .card{
-    position:relative; width:100%; background:linear-gradient(180deg,var(--card2),var(--card) 55%);
+    position:relative; width:100%; background:linear-gradient(180deg,rgba(8,20,38,.90),rgba(5,13,29,.94) 55%);
     border:1px solid var(--line); border-radius:28px; overflow:hidden;
     box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 24px 60px rgba(0,0,0,.65), 0 0 42px rgba(0,150,255,.22);
   }
@@ -167,7 +168,7 @@
   @media (prefers-reduced-motion:reduce){
     .btn,.salvar,.chip,.painel .pedir{transition:none}
     .painel.trocando{animation:none}
-    .fundo *{animation:none !important}
+    .fundo *, .frente *{animation:none !important}
   }
 </style>
 </head>
@@ -179,6 +180,9 @@
     <path class="linha-viva" d="M0,260 L150,205 L300,232 L450,150 L600,182 L750,105 L900,138 L1050,62 L1200,92"/>
   </svg>
 
+  <div class="barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="frente" aria-hidden="true">
   <svg class="androide" viewBox="0 0 100 112">
     <g fill="#3ddc84">
       <path d="M31 16 L22 4" stroke="#3ddc84" stroke-width="4.5" stroke-linecap="round"/>
@@ -200,7 +204,6 @@
   </svg>
 
   <div class="rosca"></div>
-  <div class="barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="palco">
 <main class="card" id="cartao">
