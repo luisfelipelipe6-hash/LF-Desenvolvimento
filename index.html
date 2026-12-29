@@ -994,7 +994,7 @@
           return '<li><svg aria-hidden="true"><use href="#i-check"/></svg>' + d + '</li>';
         }).join("") + '</ul>' +
         '<a class="btn btn-primary" target="_blank" rel="noopener" href="' +
-          waLink("Olá, LF Desenvolvimento! 👋💙\nVim pelo site e quero um orçamento de *" + s.name + "*.\nPodem me passar os detalhes e valores? Obrigado! 🙏") + '">' +
+          waLink("Olá, LF Desenvolvimento! \u{1F44B}\u{1F499}\nVim pelo site e quero um orçamento de *" + s.name + "*.\nPodem me passar os detalhes e valores? Obrigado! \u{1F64F}") + '">' +
           '<svg aria-hidden="true"><use href="#i-wa"/></svg> ' + s.cta + '</a>' +
       '</div>';
   }
@@ -1027,19 +1027,19 @@
     var negocio = qNegocio.value.trim();
     var det = qDetalhes.value.trim();
     var lines = [
-      "Olá, LF Desenvolvimento! 👋💙",
+      "Olá, LF Desenvolvimento! \u{1F44B}\u{1F499}",
       "Vim pelo site e quero pedir um orçamento.",
       "━━━━━━━━━━━━━━"
     ];
-    if (list.length) lines.push("📋 *" + (list.length > 1 ? "Serviços" : "Serviço") + ":* " + list.join(", "));
-    else lines.push("📋 *Serviço:* Quero conhecer as opções");
-    if (nome) lines.push("👤 *Nome:* " + nome);
-    if (negocio) lines.push("🏪 *Negócio:* " + negocio);
-    if (det) lines.push("💡 *Minha ideia:* " + det);
+    if (list.length) lines.push("\u{1F4CB} *" + (list.length > 1 ? "Serviços" : "Serviço") + ":* " + list.join(", "));
+    else lines.push("\u{1F4CB} *Serviço:* Quero conhecer as opções");
+    if (nome) lines.push("\u{1F464} *Nome:* " + nome);
+    if (negocio) lines.push("\u{1F3EA} *Negócio:* " + negocio);
+    if (det) lines.push("\u{1F4A1} *Minha ideia:* " + det);
     lines.push(
       "━━━━━━━━━━━━━━",
       "Podem me passar os detalhes, prazo e valores?",
-      "Desde já, obrigado! 🙏🚀"
+      "Desde já, obrigado! \u{1F64F}\u{1F680}"
     );
     return lines.join("\n");
   }
